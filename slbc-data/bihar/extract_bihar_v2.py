@@ -13,7 +13,7 @@ import re
 import sys
 import argparse
 from pathlib import Path
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 # ─── Bihar's 38 districts (canonical names) ───
 BIHAR_DISTRICTS = [
@@ -1163,6 +1163,10 @@ def build_complete_json(all_tables):
         # column names (amt/achie/...) collapse and drop all but the last value.
         unique_fields = disambiguate_headers(t['fields'])
         table_data = {
+            # Raw header, kept only for the merge in main() — it has to know
+            # which existing field names were duplicate labels (and so were
+            # renamed) as opposed to fields added by a later pipeline.
+            "_raw_fields": list(t['fields']),
             "fields": unique_fields,
             "num_districts": len(t['districts']),
             "districts": {}
@@ -1182,6 +1186,58 @@ def build_complete_json(all_tables):
     return complete
 
 
+def canonicalize_quarter_districts(blk):
+    """Rewrite a quarter's district names to the canonical BIHAR_DISTRICTS form.
+
+    Quarters merged in from other pipelines label the same district
+    differently — the committed data carries "Kaimur", "Kaimur (bhabua)" and
+    "Kaimur (Bhabua)" across three quarters, which splits one district's
+    history across three pages. Names that normalize_district() does not
+    recognise are left exactly as they are.
+    """
+    renamed = 0
+    for table in (blk.get('tables') or {}).values():
+        if not isinstance(table, dict):
+            continue
+        districts = table.get('districts')
+        if isinstance(districts, dict):
+            out = {}
+            for name, row in districts.items():
+                canon = normalize_district(name) or name
+                renamed += canon != name
+                out[canon] = row
+            table['districts'] = out
+        elif isinstance(districts, list):
+            for row in districts:
+                if isinstance(row, dict) and row.get('district'):
+                    canon = normalize_district(row['district']) or row['district']
+                    renamed += canon != row['district']
+                    row['district'] = canon
+    return renamed
+
+
+def iter_district_rows(table):
+    """Yield (district_name, {field: value}) for a table's districts.
+
+    Quarters this extractor writes store districts as a {name: row} dict, but
+    quarters merged in from other pipelines (2016-03 via Wayback) store them as
+    a LIST of rows each carrying its own "district" key. Both shapes live in
+    bihar_complete.json, so every consumer here has to accept both.
+    """
+    districts = table.get('districts') or {}
+    if isinstance(districts, dict):
+        for name, row in districts.items():
+            if isinstance(row, dict):
+                yield name, row
+        return
+    for row in districts:
+        if not isinstance(row, dict):
+            continue
+        name = row.get('district')
+        if name:
+            yield name, {k: v for k, v in row.items() if k != 'district'}
+
+
 def build_timeseries(complete_json):
     """Build timeseries data from complete.json.
     Returns list of dicts (one per district per quarter) with flattened field names.
@@ -1197,7 +1253,7 @@ def build_timeseries(complete_json):
 
         for cat_key, table in q_data['tables'].items():
             fields = table['fields']
-            for dist_name, row in table['districts'].items():
+            for dist_name, row in iter_district_rows(table):
                 for field_name, value in row.items():
                     # Create composite key: category__field
                     composite = f"{cat_key}__{field_name}"
@@ -1216,6 +1272,31 @@ def build_timeseries(complete_json):
     return records
 
 
+def flatten_fi_timeseries(fi_ts):
+    """Flat one-row-per-district-quarter records from the merged timeseries."""
+    records = []
+    for p in fi_ts['periods']:
+        qk = quarter_key_for_period(p['period'])
+        for d in p['districts']:
+            rec = {"state": "Bihar", "district": d['district'],
+                   "quarter": qk, "period": p['period']}
+            rec.update({k: v for k, v in d.items() if k not in ('district', 'period')})
+            records.append(rec)
+    return records
+
+
+def quarter_key_for_period(period):
+    """"March 2025" -> "2025-03"."""
+    parts = (period or '').split()
+    if len(parts) == 2:
+        month = {m: i for i, m in enumerate(
+            ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+             'August', 'September', 'October', 'November', 'December'], 1)}.get(parts[0])
+        if month:
+            return f"{parts[1]}-{month:02d}"
+    return period
+
+
 def build_fi_timeseries(complete_json):
     """Build FI-focused timeseries matching the format used by the frontend.
     Structure: { periods: [ { period: "...", districts: [ {...} ] } ] }
@@ -1232,7 +1313,7 @@ def build_fi_timeseries(complete_json):
         district_records = defaultdict(dict)
 
         for cat_key, table in q_data['tables'].items():
-            for dist_name, row in table['districts'].items():
+            for dist_name, row in iter_district_rows(table):
                 for field_name, value in row.items():
                     composite = f"{cat_key}__{field_name}"
                     district_records[dist_name][composite] = value
@@ -1253,11 +1334,37 @@ def build_fi_timeseries(complete_json):
     return {"periods": periods_data}
 
 
-def save_quarterly_csvs(complete_json, output_dir):
-    """Save quarterly CSVs in output_dir/quarterly/YYYY-MM/category.csv format."""
+def save_quarterly_csvs(complete_json, output_dir, quarters=None):
+    """Save quarterly CSVs in output_dir/quarterly/YYYY-MM/category.csv format.
+
+    `quarters` restricts the write to the quarters extracted in this run.
+    Quarters that reached complete.json by another route (2016-03 via Wayback,
+    2025-12 via db/import_bihar_95th.py) have no CSVs today and are left alone
+    rather than being invented here.
+
+    Rows are written from the per-district dict, which is keyed by the
+    DISAMBIGUATED field names — so each column carries its own value. Writing
+    against the raw (duplicated) header list is what splatted a single value
+    across every repeated column in the CSVs this replaces.
+    """
     count = 0
     for qk in sorted(complete_json['quarters'].keys()):
+        if quarters is not None and qk not in quarters:
+            continue
         q_data = complete_json['quarters'][qk]
+
+        # Clear the quarter's directory first. Category keys have changed
+        # across extractor generations, so a plain overwrite left CSVs from
+        # older runs behind — 301 of the 621 files here belonged to no table
+        # in complete.json, and the Downloads page served them anyway. Only
+        # quarters this run re-extracted are cleared; 2016-03 and 2025-12 come
+        # from other pipelines and are never touched.
+        quarter_dir = os.path.join(output_dir, 'quarterly', qk)
+        if os.path.isdir(quarter_dir):
+            live = {f"{cat}.csv" for cat in q_data['tables']}
+            for stale in sorted(set(os.listdir(quarter_dir)) - live):
+                if stale.endswith('.csv'):
+                    os.remove(os.path.join(quarter_dir, stale))
 
         for cat_key, table in q_data['tables'].items():
             fields = table['fields']
@@ -1269,10 +1376,10 @@ def save_quarterly_csvs(complete_json, output_dir):
                 writer = csv.writer(f)
                 writer.writerow(['district'] + fields)
 
+                rows = dict(iter_district_rows(table))
                 for dist in BIHAR_DISTRICTS:
-                    if dist in table['districts']:
-                        row_data = table['districts'][dist]
-                        writer.writerow([dist] + [row_data.get(f, '') for f in fields])
+                    if dist in rows:
+                        writer.writerow([dist] + [rows[dist].get(f, '') for f in fields])
 
             count += 1
 
@@ -1350,6 +1457,92 @@ def main():
     complete = build_complete_json(all_tables)
 
     complete_path = os.path.join(output_dir, 'bihar_complete.json')
+
+    # Load-then-upsert. build_complete_json() sees only what the six text-native
+    # PDFs yield, so writing it wholesale drops every quarter that arrived by
+    # another route — 2016-03 (Wayback) and 2025-12 (db/import_bihar_95th.py).
+    # Replace the quarters this run re-extracted; keep the rest.
+    extracted_quarters = set(complete['quarters'])
+    collapsed_by_cat = {}
+    if os.path.exists(complete_path):
+        with open(complete_path) as f:
+            existing = json.load(f)
+        preserved = {qk: blk for qk, blk in existing.get('quarters', {}).items()
+                     if qk not in extracted_quarters}
+        if preserved:
+            print(f"  preserving {len(preserved)} quarter(s) not in this run: "
+                  f"{', '.join(sorted(preserved))}")
+            renamed = sum(canonicalize_quarter_districts(blk)
+                          for blk in preserved.values())
+            if renamed:
+                print(f"  canonicalised {renamed} district name(s) in them")
+        complete['quarters'].update(preserved)
+        complete['quarters'] = dict(sorted(complete['quarters'].items()))
+
+        # Field-level merge for the quarters this run DID re-extract. The
+        # committed data carries 59 fields the extractor no longer reproduces
+        # (added by later pipelines, or by an older extractor generation), and
+        # the timeseries built from it carries ~3.5k homepage-category field
+        # instances in the same position — including the canonical
+        # credit_deposit_ratio__total_deposit / total_advance / total_branch
+        # the indicator layer reads. Replacing tables wholesale drops them and
+        # greys Bihar on the map, so keep anything the extractor did not
+        # produce. The one exception is a name that was a DUPLICATE label in
+        # the raw header: those carry the collapsed (splatted) value and are
+        # superseded by their disambiguated replacements.
+        kept = 0
+        for qk, blk in complete['quarters'].items():
+            if qk not in extracted_quarters:
+                continue
+            old_tables = existing.get('quarters', {}).get(qk, {}).get('tables', {})
+            if not isinstance(old_tables, dict):
+                continue
+            for cat, table in blk['tables'].items():
+                old_table = old_tables.get(cat)
+                if not isinstance(old_table, dict):
+                    continue
+                collapsed = {f for f, n in Counter(table['_raw_fields']).items() if n > 1}
+                fresh = set(table['fields'])
+                old_fields = old_table.get('fields') or []
+                # A name repeated in the OLD header carried the collapsed value
+                # too — under its own spelling, which need not match this
+                # quarter's ('disbursement_amt' vs 'disburseme_nt_amt', OCR
+                # splitting the same word differently quarter to quarter).
+                # Carrying those re-creates the splat, so drop them as well.
+                old_collapsed = {f for f, n in Counter(old_fields).items() if n > 1}
+                carry = [f for f in dict.fromkeys(old_fields)
+                         if f not in collapsed and f not in fresh
+                         and f not in old_collapsed]
+                collapsed_by_cat.setdefault(cat, set()).update(old_collapsed)
+                if not carry:
+                    continue
+                old_rows = dict(iter_district_rows(old_table))
+                for dist, row in table['districts'].items():
+                    old_row = old_rows.get(dist)
+                    if not old_row:
+                        continue
+                    for f in carry:
+                        if f in old_row:
+                            row.setdefault(f, old_row[f])
+                            kept += 1
+                table['fields'] = list(table['fields']) + carry
+        if kept:
+            print(f"  merged {kept} value(s) under field names the extractor "
+                  f"no longer produces")
+
+    # Composite (category__field) names that carried the COLLAPSED value —
+    # every one is superseded by a disambiguated replacement, so they must not
+    # be carried forward by the timeseries merge below.
+    collapsed_composites = {f"{cat}__{f}"
+                            for cat, fs in (collapsed_by_cat or {}).items()
+                            for f in fs}
+    for blk in complete['quarters'].values():
+        for cat, table in blk.get('tables', {}).items():
+            if not isinstance(table, dict):
+                continue
+            for f, n in Counter(table.pop('_raw_fields', []) or []).items():
+                if n > 1:
+                    collapsed_composites.add(f"{cat}__{f}")
     with open(complete_path, 'w') as f:
         json.dump(complete, f, indent=2)
     print(f"  Saved: {complete_path}")
@@ -1362,6 +1555,36 @@ def main():
     print("\nBuilding bihar_fi_timeseries.json...")
     fi_ts = build_fi_timeseries(complete)
     fi_ts_path = os.path.join(output_dir, 'bihar_fi_timeseries.json')
+
+    # Timeseries merge. complete.json is NOT a clean inverse of the timeseries:
+    # later pipelines injected ~66 field names (branch_network__total_branch,
+    # credit_deposit_ratio__total_advances, the kcc__kcc_* family, ...) into
+    # the timeseries only. Rebuilding from complete.json alone drops them, and
+    # the indicator layer reads some of them. Carry anything the new build did
+    # not produce, except the collapsed duplicate names it supersedes.
+    if os.path.exists(fi_ts_path):
+        with open(fi_ts_path) as f:
+            old_ts = json.load(f)
+        prior = {}
+        for p in old_ts.get('periods', []):
+            for d in p.get('districts', []):
+                name = normalize_district(d.get('district', '')) or d.get('district')
+                prior[(p.get('period'), name)] = d
+        carried = 0
+        for p in fi_ts['periods']:
+            for d in p['districts']:
+                old_rec = prior.get((p['period'], d['district']))
+                if not old_rec:
+                    continue
+                for f, v in old_rec.items():
+                    if f in ('district', 'period') or f in d:
+                        continue
+                    if f in collapsed_composites:
+                        continue
+                    d[f] = v
+                    carried += 1
+        if carried:
+            print(f"  carried {carried} timeseries-only value(s) forward")
     with open(fi_ts_path, 'w') as f:
         json.dump(fi_ts, f, indent=2)
     print(f"  Saved: {fi_ts_path}")
@@ -1369,13 +1592,16 @@ def main():
 
     # Build flat timeseries records for CSV
     print("\nBuilding bihar_fi_timeseries.csv...")
-    ts_records = build_timeseries(complete)
+    # Built from the MERGED timeseries so the CSV cannot drift from the JSON
+    # (they disagreed on main — that divergence is what makes complete.json
+    # unrebuildable from the timeseries for the NE states).
+    ts_records = flatten_fi_timeseries(fi_ts)
     ts_csv_path = os.path.join(output_dir, 'bihar_fi_timeseries.csv')
     save_timeseries_csv(ts_records, ts_csv_path)
 
     # Save quarterly CSVs
     print("\nSaving quarterly CSVs...")
-    save_quarterly_csvs(complete, output_dir)
+    save_quarterly_csvs(complete, output_dir, quarters=extracted_quarters)
 
     # Summary
     print(f"\n{'='*60}")
