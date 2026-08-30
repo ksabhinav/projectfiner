@@ -1077,6 +1077,58 @@ def process_pdf(pdf_path):
     return results
 
 
+# Trailing segments on an anchor column that name a sub-measure (not the
+# category), stripped when forming the base for a repeated value column so
+# `priority_sector_agriculture_target` -> base `priority_sector_agriculture`
+# -> `priority_sector_agriculture_achie`.
+_ANCHOR_SUFFIX_WORDS = {
+    't', 'a', 'no', 'amt', 'pct', 'rural', 'urban', 'target', 'sanctioned',
+    'disbursed', 'achievement', 'achie', 'sanction', 'ac', 'a_c', 'c',
+}
+
+
+def disambiguate_headers(headers):
+    """Make a header list unique WITHOUT losing columns.
+
+    Bihar's merged-header tables repeat value labels (`amt`/`Amt`/`Amt.`,
+    `achie`, `achievement_no`, `disbursed_no`, `sanctioned`) for each
+    sub-category. Those bare repeats used to collapse in build_complete_json's
+    per-district dict — every duplicate key overwrote the last, keeping only
+    the final (grand-total) value and dropping every per-subcategory value
+    (~82k cells across Bihar). Bind each repeat to the base of its nearest
+    preceding UNIQUE column instead. No-anchor repeats get a positional suffix.
+    """
+    from collections import Counter
+    cnt = Counter(h for h in headers if h)
+    seen = Counter()
+    out, used = [], set()
+    for i, h in enumerate(headers):
+        if not h or cnt[h] == 1:
+            out.append(h)
+            used.add(h)
+            continue
+        seen[h] += 1
+        anchor = None
+        for j in range(i - 1, -1, -1):
+            if headers[j] and cnt[headers[j]] == 1:
+                anchor = headers[j]
+                break
+        if anchor:
+            segs = anchor.split('_')
+            base = ('_'.join(segs[:-1])
+                    if len(segs) > 1 and segs[-1] in _ANCHOR_SUFFIX_WORDS else anchor)
+            name = f'{base}_{h}'
+        else:
+            name = f'{h}_{seen[h]}'
+        cand, k = name, 2
+        while cand in used:
+            cand = f'{name}_{k}'
+            k += 1
+        out.append(cand)
+        used.add(cand)
+    return out
+
+
 def build_complete_json(all_tables):
     """Build bihar_complete.json from all extracted tables."""
     complete = {
@@ -1107,15 +1159,18 @@ def build_complete_json(all_tables):
             cat_key = f"{base_key}_{counter}"
             counter += 1
 
+        # Disambiguate BEFORE keying the per-district dict, or repeated value
+        # column names (amt/achie/...) collapse and drop all but the last value.
+        unique_fields = disambiguate_headers(t['fields'])
         table_data = {
-            "fields": t['fields'],
+            "fields": unique_fields,
             "num_districts": len(t['districts']),
             "districts": {}
         }
 
         for dist, values in t['districts'].items():
             row = {}
-            for i, f in enumerate(t['fields']):
+            for i, f in enumerate(unique_fields):
                 if i < len(values):
                     row[f] = values[i]
                 else:
