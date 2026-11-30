@@ -62,6 +62,32 @@ class BuiltSiteValidatorTests(unittest.TestCase):
             self.assertEqual(stats["pages"], 12)
             self.assertEqual(stats["sitemap_urls"], 12)
 
+    def test_blank_target_without_noopener_fails(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_fixture(
+                root,
+                index_body='<a href="https://example.org/" target="_blank">Source</a>',
+            )
+            errors, _ = validate_site(root)
+            self.assertTrue(
+                any('missing rel="noopener"' in error for error in errors),
+                errors,
+            )
+
+    def test_blank_target_with_noopener_passes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_fixture(
+                root,
+                index_body=(
+                    '<a href="https://example.org/" target="_blank" rel="noopener">'
+                    "Source</a>"
+                ),
+            )
+            errors, _ = validate_site(root)
+            self.assertEqual(errors, [])
+
     def test_missing_internal_link_fails(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

@@ -72,6 +72,7 @@ class Page:
     content_security_policies: list[str] = field(default_factory=list)
     referrer_policies: list[str] = field(default_factory=list)
     refresh: bool = False
+    unsafe_blank_targets: list[str] = field(default_factory=list)
 
 
 class PageParser(HTMLParser):
@@ -115,6 +116,11 @@ class PageParser(HTMLParser):
 
         if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
             self.page.canonicals.append(attrs.get("href", ""))
+
+        if tag == "a" and attrs.get("target", "").lower() == "_blank":
+            rel = set(attrs.get("rel", "").lower().split())
+            if not rel & {"noopener", "noreferrer"}:
+                self.page.unsafe_blank_targets.append(attrs.get("href", "").strip())
 
         for attribute in ("href", "src"):
             value = attrs.get(attribute)
@@ -279,6 +285,13 @@ def validate_pages(root: Path, pages: dict[str, Page]) -> tuple[list[str], int, 
                 errors.append(f"{location}: {page.missing_alt} image(s) have no alt attribute")
             if page.unnamed_buttons:
                 errors.append(f"{location}: {page.unnamed_buttons} button(s) have no accessible name")
+
+            if page.unsafe_blank_targets:
+                targets = ", ".join(repr(href) for href in page.unsafe_blank_targets[:5])
+                errors.append(
+                    f"{location}: {len(page.unsafe_blank_targets)} target=\"_blank\" link(s) "
+                    f"missing rel=\"noopener\": {targets}"
+                )
 
             duplicate_ids = sorted({item for item in page.ids if page.ids.count(item) > 1})
             if duplicate_ids:
