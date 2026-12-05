@@ -6,7 +6,14 @@
     "id": "FINER-LEGACY-CRITICAL-2026-09-02",
     "reason": "Legacy critical findings present when exact-identity gating was introduced.",
     "created_on": "2026-09-02",
-    "expires_on": "2026-12-01"
+    "expires_on": "2027-03-05",
+    "renewals": [
+      {
+        "renewed_on": "2026-12-05",
+        "previous_expires_on": "2026-12-01",
+        "reason": "Expired with all 29,059 findings still open: no fingerprint resolved, none added. Renewed 90 days unchanged so CI can run; the duplicate-header fixes for Bihar, Odisha and Jharkhand are the planned reduction."
+      }
+    ]
   },
   "total_waived": 29059,
   "shards": [

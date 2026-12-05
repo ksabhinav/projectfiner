@@ -21,8 +21,8 @@ Two run modes:
 
   --mode upstream-slbc    Snapshot the *upstream* SLBC state portals
                           (slbcpunjab.pnb.bank.in, jkslbc.com, slbchp.com,
-                          slbckerala.com, …) parsed out of
-                          src/lib/indicator-sources.ts. The high-leverage
+                          slbckerala.com, …) read from
+                          db/release_sources.json. The high-leverage
                           run — it protects data we don't control. ~31 URLs,
                           ≈5 min runtime.
 
@@ -42,6 +42,7 @@ and we back off for 30s, then continue.
 """
 from __future__ import annotations
 import argparse
+import json
 import os
 import re
 import sys
@@ -51,7 +52,7 @@ from urllib import request, error
 
 ROOT = Path(__file__).resolve().parent.parent
 SITEMAP = ROOT / 'public/sitemap.xml'
-SLBC_SOURCES_TS = ROOT / 'src/lib/indicator-sources.ts'
+SLBC_SOURCES_JSON = ROOT / 'db/release_sources.json'
 
 SPN_URL = 'https://web.archive.org/save'
 USER_AGENT = 'projectfiner-wayback/1.0 (https://projectfiner.com)'
@@ -68,37 +69,26 @@ def load_sitemap_urls() -> list[str]:
 
 
 def load_upstream_slbc_urls() -> list[str]:
-    """Parse SLBC_STATE_URLS out of src/lib/indicator-sources.ts.
+    """Read the SLBC portal URLs from db/release_sources.json.
 
-    Format is a const map with entries like:
-      'punjab': { name: '...', url: '...', aliasUrls: ['...', '...'] }
-    We extract every primary URL AND every aliasUrls entry so the daily
-    cron snapshots both current and legacy domains. Crucial during the
-    RBI .bank.in migration window — the new domains have thin Wayback
-    history and we want to thicken it while the legacy domains are still
-    alive.
+    That JSON is what src/lib/indicator-sources.ts builds SLBC_STATE_URLS
+    from, so it is the single source of truth. We take every primary URL
+    AND every aliasUrls entry so the daily cron snapshots both current and
+    legacy domains. Crucial during the RBI .bank.in migration window: the
+    new domains have thin Wayback history and we want to thicken it while
+    the legacy domains are still alive.
 
-    Returns a deduped list in input order (Python 3.7+ dict preserves
-    insertion order).
+    Returns a deduped list, primaries first, in file order.
     """
-    if not SLBC_SOURCES_TS.exists():
-        print(f'ERROR: {SLBC_SOURCES_TS} not found', file=sys.stderr)
+    if not SLBC_SOURCES_JSON.exists():
+        print(f'ERROR: {SLBC_SOURCES_JSON} not found', file=sys.stderr)
         sys.exit(1)
-    text = SLBC_SOURCES_TS.read_text()
-    # Scope to the SLBC_STATE_URLS map so we don't accidentally grab unrelated
-    # URLs from the file (e.g. PhonePe Pulse, RBI, NFHS — those have their
-    # own pan-India archive lifecycles and aren't worth daily snapshots).
-    m = re.search(r'SLBC_STATE_URLS[^=]*=\s*\{(.+?)\n\};', text, re.DOTALL)
-    if not m:
-        print('ERROR: SLBC_STATE_URLS block not found in indicator-sources.ts',
-              file=sys.stderr)
+    states = json.loads(SLBC_SOURCES_JSON.read_text(encoding='utf-8')).get('states')
+    if not isinstance(states, dict) or not states:
+        print('ERROR: no states in db/release_sources.json', file=sys.stderr)
         sys.exit(1)
-    block = m.group(1)
-    primary = re.findall(r"url:\s*'([^']+)'", block)
-    # Every quoted URL inside any `aliasUrls: [...]` literal.
-    aliases: list[str] = []
-    for arr in re.findall(r"aliasUrls:\s*\[(.*?)\]", block, re.DOTALL):
-        aliases.extend(re.findall(r"'([^']+)'", arr))
+    primary = [s['url'] for s in states.values()]
+    aliases = [u for s in states.values() for u in s.get('aliasUrls', [])]
     return list(dict.fromkeys(primary + aliases))
 
 

@@ -10,10 +10,10 @@ Karnataka ~1 year).
 
 How it works:
 
-- Parses SLBC_STATE_URLS out of src/lib/indicator-sources.ts (same regex
-  as scripts/wayback_save.py and db/build_wayback_manifest.py — keep the
-  three in sync). That TS map is the single source of truth for portal
-  URLs; this script only carries per-state *watch path* overrides for the
+- Reads the SLBC portal URLs from db/release_sources.json (the file
+  src/lib/indicator-sources.ts builds SLBC_STATE_URLS from, also read by
+  scripts/wayback_save.py and db/build_wayback_manifest.py). That JSON is
+  the single source of truth for portal URLs; this script only carries per-state *watch path* overrides for the
   known meeting-list pages (documented in WATCH_OVERRIDES below).
 - Fetches each unique watch URL once (states sharing a portal — the 9
   NE-portal states on onlineslbcne.nic.in — cost one fetch total).
@@ -66,7 +66,7 @@ from pathlib import Path
 from urllib import error, parse, request
 
 ROOT = Path(__file__).resolve().parent.parent
-SLBC_SOURCES_TS = ROOT / 'src/lib/indicator-sources.ts'
+SLBC_SOURCES_JSON = ROOT / 'db/release_sources.json'
 SNAPSHOT_PATH = ROOT / 'public/sources/portal-snapshots.json'
 
 USER_AGENT = 'projectfiner-quarter-watch/1.0 (https://projectfiner.com)'
@@ -145,32 +145,24 @@ LOW_SIGNAL_NOTES = {
 # ── SLBC_STATE_URLS parsing (single source of truth) ───────────────────────
 
 def parse_slbc_urls() -> dict[str, dict]:
-    """Return {state_slug: {name, url, aliasUrls}} from indicator-sources.ts.
+    """Return {state_slug: {name, url, aliasUrls}} from db/release_sources.json.
 
-    Same regex family as db/build_wayback_manifest.py:parse_slbc_urls and
-    scripts/wayback_save.py:load_upstream_slbc_urls — keep in sync.
+    Same file as db/build_wayback_manifest.py:parse_slbc_urls and
+    scripts/wayback_save.py:load_upstream_slbc_urls. It is what
+    src/lib/indicator-sources.ts builds SLBC_STATE_URLS from.
     """
-    if not SLBC_SOURCES_TS.exists():
-        print(f'ERROR: {SLBC_SOURCES_TS} not found', file=sys.stderr)
+    if not SLBC_SOURCES_JSON.exists():
+        print(f'ERROR: {SLBC_SOURCES_JSON} not found', file=sys.stderr)
         sys.exit(1)
-    text = SLBC_SOURCES_TS.read_text()
-    m = re.search(r'SLBC_STATE_URLS[^=]*=\s*\{(.+?)\n\};', text, re.DOTALL)
-    if not m:
-        print('ERROR: SLBC_STATE_URLS block not found', file=sys.stderr)
+    states = json.loads(SLBC_SOURCES_JSON.read_text(encoding='utf-8')).get('states')
+    if not isinstance(states, dict) or not states:
+        print('ERROR: no states in db/release_sources.json', file=sys.stderr)
         sys.exit(1)
-    block = m.group(1)
-    out: dict[str, dict] = {}
-    for entry in re.finditer(
-        r"'([^']+)':\s*\{\s*name:\s*'([^']+)',\s*url:\s*'([^']+)'([^}]*)\}",
-        block,
-    ):
-        slug, name, url, rest = entry.group(1), entry.group(2), entry.group(3), entry.group(4) or ''
-        aliases: list[str] = []
-        m_alias = re.search(r"aliasUrls:\s*\[(.*?)\]", rest, re.DOTALL)
-        if m_alias:
-            aliases = re.findall(r"'([^']+)'", m_alias.group(1))
-        out[slug] = {'name': name, 'url': url, 'aliasUrls': aliases}
-    return out
+    return {
+        slug: {'name': s['name'], 'url': s['url'],
+               'aliasUrls': list(s.get('aliasUrls', []))}
+        for slug, s in states.items()
+    }
 
 
 def build_watchlist() -> dict[str, dict]:

@@ -10,8 +10,8 @@ Wayback URL remains valid forever.
 
 How it works:
 
-- Parses SLBC_STATE_URLS out of src/lib/indicator-sources.ts (same regex
-  as scripts/wayback_save.py — keep the two in sync).
+- Reads the SLBC portal URLs from db/release_sources.json (the file
+  src/lib/indicator-sources.ts builds SLBC_STATE_URLS from).
 - For each URL, queries the Wayback CDX API for the latest snapshot with
   HTTP 200. CDX is occasionally flaky (503, timeout); failures are
   recorded as `null` snapshots so the live URL still works.
@@ -52,7 +52,7 @@ from pathlib import Path
 from urllib import request, error, parse
 
 ROOT = Path(__file__).resolve().parent.parent
-SLBC_SOURCES_TS = ROOT / 'src/lib/indicator-sources.ts'
+SLBC_SOURCES_JSON = ROOT / 'db/release_sources.json'
 OUT_PATH = ROOT / 'public/sources/wayback.json'
 
 CDX_BASE = 'https://web.archive.org/cdx/search/cdx'
@@ -71,36 +71,24 @@ INTER_REQUEST_DELAY_S = 3  # be polite, ~20req/min ceiling
 
 
 def parse_slbc_urls() -> dict[str, dict]:
-    """Return {state_slug: {url, aliasUrls}} from indicator-sources.ts.
+    """Return {state_slug: {url, aliasUrls}} from db/release_sources.json.
 
-    Picks up the optional `aliasUrls: ['...', '...']` field so the manifest
-    builder can crawl both the current and legacy domains per state. Used
-    to navigate the .bank.in migration window — see indicator-sources.ts
+    Picks up the optional `aliasUrls` list so the manifest builder can
+    crawl both the current and legacy domains per state. Used to navigate
+    the .bank.in migration window; see the src/lib/indicator-sources.ts
     header comment for context.
     """
-    text = SLBC_SOURCES_TS.read_text()
-    m = re.search(r'SLBC_STATE_URLS[^=]*=\s*\{(.+?)\n\};', text, re.DOTALL)
-    if not m:
-        print('ERROR: SLBC_STATE_URLS block not found', file=sys.stderr)
+    if not SLBC_SOURCES_JSON.exists():
+        print(f'ERROR: {SLBC_SOURCES_JSON} not found', file=sys.stderr)
         sys.exit(1)
-    block = m.group(1)
-    out: dict[str, dict] = {}
-    # Match each entry's full body { ... } so we can pull primary url AND
-    # the optional aliasUrls array. A simpler line-by-line approach misses
-    # multi-line aliasUrls literals.
-    for entry in re.finditer(
-        r"'([^']+)':\s*\{\s*name:\s*'[^']+',\s*url:\s*'([^']+)'([^}]*)\}",
-        block,
-    ):
-        slug = entry.group(1)
-        url = entry.group(2)
-        rest = entry.group(3) or ''
-        aliases: list[str] = []
-        m_alias = re.search(r"aliasUrls:\s*\[(.*?)\]", rest, re.DOTALL)
-        if m_alias:
-            aliases = re.findall(r"'([^']+)'", m_alias.group(1))
-        out[slug] = {'url': url, 'aliasUrls': aliases}
-    return out
+    states = json.loads(SLBC_SOURCES_JSON.read_text(encoding='utf-8')).get('states')
+    if not isinstance(states, dict) or not states:
+        print('ERROR: no states in db/release_sources.json', file=sys.stderr)
+        sys.exit(1)
+    return {
+        slug: {'url': s['url'], 'aliasUrls': list(s.get('aliasUrls', []))}
+        for slug, s in states.items()
+    }
 
 
 def host_only(url: str) -> str:
