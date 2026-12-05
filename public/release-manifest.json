@@ -278,7 +278,7 @@
   "generatedBy": "db/build_release_manifest.py",
   "projectDataLicense": null,
   "qualityTier": "raw-experimental",
-  "releaseId": "finer-d3ec6760a0ec",
+  "releaseId": "finer-ee7354c50089",
   "releaseStatus": "research-preview",
   "rightsNotice": "Public availability does not establish permission to reuse, modify, or redistribute source-derived data. Consult the named publisher's terms before reuse.",
   "rightsReviewStatus": "not-legally-reviewed",
@@ -2047,7 +2047,7 @@
       },
       "distributions": [
         {
-          "bytes": 2328698,
+          "bytes": 3716548,
           "encoding": "utf-8",
           "format": "JSON",
           "license": null,
@@ -2057,15 +2057,15 @@
           "qualityTier": "raw-experimental",
           "rightsStatus": "not-reviewed",
           "schemaVersion": "raw-v1",
-          "sha256": "d67ab062b11665be98a94a704f0538ed0351994d356847dc19948e69ae8556d5",
+          "sha256": "d3074d97c93db398295bb479811679e60990c571d44ce8df35f31ccccee338b6",
           "sourceIds": [
             "slbc-odisha"
           ],
           "url": "/slbc-data/odisha/odisha_complete.json"
         },
         {
-          "bytes": 373979,
-          "columnCount": 690,
+          "bytes": 498347,
+          "columnCount": 987,
           "encoding": "utf-8",
           "format": "CSV",
           "irregularRowCount": 0,
@@ -2074,9 +2074,9 @@
           "path": "slbc-data/odisha/odisha_fi_timeseries.csv",
           "qualityTier": "raw-experimental",
           "rightsStatus": "not-reviewed",
-          "rowCount": 239,
+          "rowCount": 216,
           "schemaVersion": "raw-v1",
-          "sha256": "f8d8d88c9dfd917ad2499dd5894c1bda5410f437a85ec5fceeeb66a972f3a3ce",
+          "sha256": "b9a18989d958a027cd0625628f854a2dc81dbd8d968d20a79720d60767b8f166",
           "sourceIds": [
             "slbc-odisha"
           ],
