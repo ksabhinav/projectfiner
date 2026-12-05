@@ -278,7 +278,7 @@
   "generatedBy": "db/build_release_manifest.py",
   "projectDataLicense": null,
   "qualityTier": "raw-experimental",
-  "releaseId": "finer-ee7354c50089",
+  "releaseId": "finer-58acce409aac",
   "releaseStatus": "research-preview",
   "rightsNotice": "Public availability does not establish permission to reuse, modify, or redistribute source-derived data. Consult the named publisher's terms before reuse.",
   "rightsReviewStatus": "not-legally-reviewed",
@@ -1401,7 +1401,7 @@
       },
       "distributions": [
         {
-          "bytes": 5184551,
+          "bytes": 9519874,
           "encoding": "utf-8",
           "format": "JSON",
           "license": null,
@@ -1411,15 +1411,15 @@
           "qualityTier": "raw-experimental",
           "rightsStatus": "not-reviewed",
           "schemaVersion": "raw-v1",
-          "sha256": "3d2210ab66a1bb92a7d0814738fa5e79061b304137812db706a1202df43345ec",
+          "sha256": "ff63241462dffbe641c10727c29a70eb5c4410384ba42e2a557019e73d06fdb5",
           "sourceIds": [
             "slbc-jharkhand"
           ],
           "url": "/slbc-data/jharkhand/jharkhand_complete.json"
         },
         {
-          "bytes": 684897,
-          "columnCount": 1082,
+          "bytes": 1286835,
+          "columnCount": 2102,
           "encoding": "utf-8",
           "format": "CSV",
           "irregularRowCount": 0,
@@ -1430,7 +1430,7 @@
           "rightsStatus": "not-reviewed",
           "rowCount": 240,
           "schemaVersion": "raw-v1",
-          "sha256": "1439b364e3ed09d473b3f05006e4d56792a9bdad5a22c2b510763b9bb3df0c8e",
+          "sha256": "a3dda2ee79ce10a5fbcfdb5cf78ce0cc2a6002a2999d80f8561e47bdb067780f",
           "sourceIds": [
             "slbc-jharkhand"
           ],
