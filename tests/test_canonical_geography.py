@@ -183,6 +183,42 @@ class ReviewedAliasTests(unittest.TestCase):
             self.assertEqual(district["lgdCode"], lgd, (state, label))
             self.assertEqual(district["state"], state, (state, label))
 
+    def test_districts_created_after_2022_resolve_to_their_lgd_code(self):
+        # Codes are those returned by the LGD districtList web service.
+        registry = GeographyRegistry.from_files()
+        cases = [
+            ("arunachal-pradesh", "Bichom", 787),
+            ("arunachal-pradesh", "Keyi Panyor", 786),
+            ("gujarat", "Vav Tharad", 789),
+            ("madhya-pradesh", "Maihar", 784),
+            ("madhya-pradesh", "Mauganj", 766),
+            ("madhya-pradesh", "Pandhurna", 785),
+            ("nagaland", "Meluri", 788),
+            ("rajasthan", "Balotra", 775),
+            ("rajasthan", "Beawar", 774),
+            ("rajasthan", "Deeg", 767),
+            ("rajasthan", "Deedwana Kuchaman", 768),
+            ("rajasthan", "Khairthal Tijara", 770),
+            ("rajasthan", "Kotputli Behror", 782),
+            ("rajasthan", "Phalodi", 772),
+            ("rajasthan", "Salumber", 777),
+        ]
+        for state, label, lgd in cases:
+            district, reason = registry.resolve(state, label)
+            self.assertIsNone(reason, (state, label))
+            self.assertEqual(district["lgdCode"], lgd, (state, label))
+
+    def test_registry_metadata_matches_its_contents(self):
+        registry = json.loads((REPO_ROOT / "public/district_lgd_codes.json").read_text())
+        districts = registry["districts"]
+        codes = [row["lgd_code"] for row in districts]
+        self.assertEqual(len(codes), len(set(codes)))
+        self.assertEqual(registry["metadata"]["total_districts"], len(districts))
+        self.assertEqual(
+            registry["metadata"]["total_aliases"],
+            sum(len(row["aliases"]) for row in districts),
+        )
+
     def test_capital_complex_is_not_folded_into_papum_pare(self):
         # PhonePe reports Itanagar Capital Complex and Papum Pare as two rows.
         district, reason = GeographyRegistry.from_files().resolve(

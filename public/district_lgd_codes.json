@@ -1,8 +1,8 @@
 {
   "metadata": {
     "source": "LGD + SLBC + PhonePe + NFHS aliases",
-    "total_districts": 765,
-    "total_aliases": 93
+    "total_districts": 780,
+    "total_aliases": 95
   },
   "districts": [
     {
@@ -1100,6 +1100,74 @@
       "state_lgd_code": 8,
       "census_2011_code": "130",
       "aliases": []
+    },
+    {
+      "lgd_code": 775,
+      "district": "Balotra",
+      "state": "Rajasthan",
+      "state_lgd_code": 8,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 774,
+      "district": "Beawar",
+      "state": "Rajasthan",
+      "state_lgd_code": 8,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 767,
+      "district": "Deeg",
+      "state": "Rajasthan",
+      "state_lgd_code": 8,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 768,
+      "district": "Didwana-Kuchaman",
+      "state": "Rajasthan",
+      "state_lgd_code": 8,
+      "census_2011_code": "",
+      "aliases": [
+        "Deedwana Kuchaman"
+      ]
+    },
+    {
+      "lgd_code": 770,
+      "district": "Khairthal-Tijara",
+      "state": "Rajasthan",
+      "state_lgd_code": 8,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 782,
+      "district": "Kotputli-Behror",
+      "state": "Rajasthan",
+      "state_lgd_code": 8,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 772,
+      "district": "Phalodi",
+      "state": "Rajasthan",
+      "state_lgd_code": 8,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 777,
+      "district": "Salumbar",
+      "state": "Rajasthan",
+      "state_lgd_code": 8,
+      "census_2011_code": "",
+      "aliases": [
+        "Salumber"
+      ]
     },
     {
       "lgd_code": 118,
@@ -2275,6 +2343,22 @@
       "aliases": []
     },
     {
+      "lgd_code": 787,
+      "district": "Bichom",
+      "state": "Arunachal Pradesh",
+      "state_lgd_code": 12,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 786,
+      "district": "Keyi Panyor",
+      "state": "Arunachal Pradesh",
+      "state_lgd_code": 12,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
       "lgd_code": 758,
       "district": "Chumoukedima",
       "state": "Nagaland",
@@ -2400,6 +2484,14 @@
       "state": "Nagaland",
       "state_lgd_code": 13,
       "census_2011_code": "263",
+      "aliases": []
+    },
+    {
+      "lgd_code": 788,
+      "district": "Meluri",
+      "state": "Nagaland",
+      "state_lgd_code": 13,
+      "census_2011_code": "",
       "aliases": []
     },
     {
@@ -4434,6 +4526,30 @@
       "aliases": []
     },
     {
+      "lgd_code": 784,
+      "district": "Maihar",
+      "state": "Madhya Pradesh",
+      "state_lgd_code": 23,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 766,
+      "district": "Mauganj",
+      "state": "Madhya Pradesh",
+      "state_lgd_code": 23,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
+      "lgd_code": 785,
+      "district": "Pandhurna",
+      "state": "Madhya Pradesh",
+      "state_lgd_code": 23,
+      "census_2011_code": "",
+      "aliases": []
+    },
+    {
       "lgd_code": 438,
       "district": "Ahmadabad",
       "state": "Gujarat",
@@ -4709,6 +4825,14 @@
       "state": "Gujarat",
       "state_lgd_code": 24,
       "census_2011_code": "491",
+      "aliases": []
+    },
+    {
+      "lgd_code": 789,
+      "district": "Vav-Tharad",
+      "state": "Gujarat",
+      "state_lgd_code": 24,
+      "census_2011_code": "",
       "aliases": []
     },
     {
