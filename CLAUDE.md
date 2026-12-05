@@ -113,7 +113,7 @@ projectfiner/
     ├── robots.txt                           # Allow HTML, disallow heavy data dirs, sitemap pointer
     ├── BingSiteAuth.xml                     # Bing Webmaster Tools verification token
     ├── pincode_coords.json                 # Pincode → [lat, lng] lookup
-    ├── district_lgd_codes.json             # 765 districts with LGD codes + 109 aliases
+    ├── district_lgd_codes.json             # 780 districts with LGD codes + 95 aliases
     ├── districts/                          # Per-district landing-page data (May 2026)
     │   ├── index.json                      # 839 (state, district) entries — drives the dynamic Astro route
     │   ├── state-freshness.json            # Per-state latest-quarter summary
@@ -139,7 +139,7 @@ projectfiner/
     │   └── state_counts.json               # State-level summary (3 KB, in Git)
     │   # Per-state outlet JSON files (1.4 GB total) hosted on Cloudflare R2:
     │   # https://data.projectfiner.com/banking-outlets/{state}.json
-    ├── district_lgd_codes.json             # 765 districts with LGD codes + 109 aliases
+    ├── district_lgd_codes.json             # 780 districts with LGD codes + 95 aliases
     ├── indicators/
     │   ├── manifest.json                   # {indicators: [...], quarters: [...], latest_quarter}
     │   ├── capital_markets_access/
