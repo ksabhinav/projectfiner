@@ -315,6 +315,8 @@ STATE_NAME_TO_SLUG = {
     'dadra and nagar haveli': 'dadra-nagar-haveli',
     'the dadra and nagar haveli and daman and diu': 'dadra-nagar-haveli',
     'dadra & nagar haveli & daman & diu': 'dadra-nagar-haveli',
+    # PhonePe Pulse state slug, after normalise_state() turns hyphens into spaces.
+    'dadra and nagar haveli and daman and diu': 'dadra-nagar-haveli',
     'dadra-nagar-haveli': 'dadra-nagar-haveli',
     'daman and diu': 'daman-diu',
     'lakshadweep': 'lakshadweep',
@@ -450,11 +452,57 @@ def pick_value(row: dict, headline: dict):
     return None, None
 
 
-def main(metadata_only=False):
+def _routes(entries):
+    return {(e['state'], e['districtSlug']) for e in entries}
+
+
+def carry_forward_redirects(previous_index, index_entries, redirects):
+    """Keep every previously published alias URL resolving.
+
+    Alias routes come from the labels in the current indicator files, so when
+    a source renames a district its old slug would silently drop out and the
+    old URL would 404. Every redirect in the previous index is kept as long as
+    its target district (matched by LGD code) still has a page.
+    """
+    canonical_by_lgd = {e['lgdCode']: e for e in index_entries}
+    taken = _routes(index_entries) | _routes(redirects)
+    merged = list(redirects)
+    for old in previous_index.get('redirects', []):
+        key = (old['state'], old['districtSlug'])
+        target = canonical_by_lgd.get(old.get('lgdCode'))
+        if key in taken or target is None or target['state'] != old['state']:
+            continue
+        merged.append({
+            'state': target['state'],
+            'districtSlug': old['districtSlug'],
+            'to': f"/district/{target['state']}/{target['districtSlug']}/",
+            'lgdCode': target['lgdCode'],
+        })
+        taken.add(key)
+    return merged
+
+
+def lost_routes(previous_index, index_entries, redirects):
+    """Previously published routes that the new index would stop serving.
+
+    This is what happens when an indicator source starts spelling a district
+    in a way the registry cannot resolve: its rows go to rejects.json and, if
+    that was the district's only indicator, the page disappears.
+    """
+    previous = (
+        _routes(previous_index.get('districts', []))
+        | _routes(previous_index.get('redirects', []))
+    )
+    return sorted(previous - _routes(index_entries) - _routes(redirects))
+
+
+def main(metadata_only=False, allow_route_loss=False):
     manifest = json.loads((IND_DIR / 'manifest.json').read_text())
     quarters = sorted(manifest['quarters'])  # ascending so series is chronological
     indicators = manifest['indicators']
     registry = GeographyRegistry.from_files()
+    index_path = OUT_DIR / 'index.json'
+    previous_index = json.loads(index_path.read_text()) if index_path.exists() else {}
 
     # LGD code -> indicator -> [(quarter, value, field, source district slug)]
     series_data = defaultdict(lambda: defaultdict(list))
@@ -616,6 +664,18 @@ def main(metadata_only=False):
                     'lgdCode': lgd_code,
                 })
 
+    redirects = carry_forward_redirects(previous_index, index_entries, redirects)
+    lost = lost_routes(previous_index, index_entries, redirects)
+    if lost and not allow_route_loss:
+        raise SystemExit(
+            f'{len(lost)} published district route(s) would disappear: '
+            + ', '.join(f'{s}/{d}' for s, d in lost[:10])
+            + ('...' if len(lost) > 10 else '')
+            + '. Add a reviewed alias to db/district_page_aliases.json, or pass '
+            '--allow-route-loss if the removal is intended. The index, rejects '
+            'and sitemap were not written.'
+        )
+
     # Sort the index: state asc, district asc
     index_entries.sort(key=lambda e: (e['state'], e['district'].lower()))
     redirects.sort(key=lambda e: (e['state'], e['districtSlug']))
@@ -662,6 +722,21 @@ def main(metadata_only=False):
     (OUT_DIR / 'state-freshness.json').write_text(
         json.dumps(dict(state_freshness), separators=(',', ':'))
     )
+
+    # A full build writes one payload per canonical district, so any other
+    # payload is left over from a slug that has since been merged into a
+    # canonical page (or was never a real district, such as the Sikkim
+    # districts once filed under Delhi). Nothing links to them, but they would
+    # keep serving superseded figures at a public URL. Metadata-only builds
+    # still read alias-slug payloads, so they leave the directory alone.
+    pruned = 0
+    if not metadata_only:
+        for payload in sorted(OUT_DIR.glob('*/*.json')):
+            if (payload.parent.name, payload.stem) not in canonical_routes:
+                payload.unlink()
+                pruned += 1
+        if pruned:
+            print(f'pruned {pruned} orphan payloads')
 
     action = 'indexed' if metadata_only else 'wrote'
     print(
@@ -710,5 +785,9 @@ if __name__ == '__main__':
         '--metadata-only', action='store_true',
         help='Regenerate index, redirects, rejects and sitemap without rewriting district JSON files.',
     )
+    parser.add_argument(
+        '--allow-route-loss', action='store_true',
+        help='Permit previously published district routes to disappear.',
+    )
     args = parser.parse_args()
-    main(metadata_only=args.metadata_only)
+    main(metadata_only=args.metadata_only, allow_route_loss=args.allow_route_loss)
