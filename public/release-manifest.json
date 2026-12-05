@@ -278,7 +278,7 @@
   "generatedBy": "db/build_release_manifest.py",
   "projectDataLicense": null,
   "qualityTier": "raw-experimental",
-  "releaseId": "finer-16bca57bff3e",
+  "releaseId": "finer-d3ec6760a0ec",
   "releaseStatus": "research-preview",
   "rightsNotice": "Public availability does not establish permission to reuse, modify, or redistribute source-derived data. Consult the named publisher's terms before reuse.",
   "rightsReviewStatus": "not-legally-reviewed",
@@ -927,35 +927,35 @@
     },
     {
       "coverage": {
-        "categoryCount": 125,
-        "districtCount": 41,
+        "categoryCount": 127,
+        "districtCount": 38,
         "earliestPeriod": "2016-03",
         "latestPeriod": "2025-12",
-        "nestedRecordCount": 12309,
+        "nestedRecordCount": 12385,
         "periodCount": 8,
         "unparsedPeriods": []
       },
       "distributions": [
         {
-          "bytes": 4616789,
+          "bytes": 7338861,
           "encoding": "utf-8",
           "format": "JSON",
           "license": null,
           "mediaType": "application/json",
-          "nestedRecordCount": 12309,
+          "nestedRecordCount": 12385,
           "path": "slbc-data/bihar/bihar_complete.json",
           "qualityTier": "raw-experimental",
           "rightsStatus": "not-reviewed",
           "schemaVersion": "raw-v1",
-          "sha256": "130e41b4ef65e77246157b5f930ce8669d2964e7731c8df857bc29af4e908b70",
+          "sha256": "fbd58360b0d2ba56eb17179ff3297a861d33492f7c51a421900db9852c82f3bd",
           "sourceIds": [
             "slbc-bihar"
           ],
           "url": "/slbc-data/bihar/bihar_complete.json"
         },
         {
-          "bytes": 1065323,
-          "columnCount": 1779,
+          "bytes": 1516241,
+          "columnCount": 2442,
           "encoding": "utf-8",
           "format": "CSV",
           "irregularRowCount": 0,
@@ -966,7 +966,7 @@
           "rightsStatus": "not-reviewed",
           "rowCount": 304,
           "schemaVersion": "raw-v1",
-          "sha256": "22c712925099b71454e7656d3174987cf7906b20bd1f4d71f928b3dbad1fb3a1",
+          "sha256": "f489c414514596f2e5b570ba72d4a743282ac959d38c7c71a268dec5dd5221e2",
           "sourceIds": [
             "slbc-bihar"
           ],
