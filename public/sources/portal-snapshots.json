@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-31T10:33:47+00:00",
+  "generatedAt": "2026-12-05T04:49:24+00:00",
   "portals": {
     "https://web.archive.org/web/2025*/slbcap.nic.in": {
       "states": [
@@ -30,7 +30,7 @@
       "notes": [
         "form-driven portal (quarter/year POST) — homepage hash is the only static signal"
       ],
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccess": "2026-08-31T10:33:47+00:00",
       "contentHash": "c7bf48dd7c6f33dcc3bfed8ac3e21953021f409177e952d83513fd5d9a5ce07e",
       "docLinks": [
@@ -39,6 +39,7 @@
           "text": "About Us"
         }
       ],
+      "lastError": "urllib: <urlopen error [Errno 111] Connection refused> / curl: curl exit 7: curl: (7) Failed to connect to onlineslbcne.nic.in port 443 after 303 ms: Could not connect to server",
       "lowSignal": false
     },
     "https://www.slbcbihar.com/SlBCHeldMeeting.aspx": {
@@ -50,8 +51,8 @@
         "broken SSL chain — verification disabled"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "745abdb5d32e7810c6b4d6c928221c2222e26e7d233968a71349fb2c5df8d486",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "c88928b475da2bf74400fe91865e54e1bdfb2c763075679f4ed97b0106975cc0",
       "docLinks": [
         {
           "url": "https://www.slbcbihar.com/Meeting/56TH SLBC AGENDA BOOK.pdf",
@@ -250,6 +251,10 @@
           "text": "Agenda book of the 95th Meeting held on - 22.01.2026"
         },
         {
+          "url": "https://www.slbcbihar.com/documents/98th SLBC Agenda Ref Book.pdf",
+          "text": "Agenda Reference Book of 98th SLBC meeting held on -22.09.2026"
+        },
+        {
           "url": "https://www.slbcbihar.com/documents/A_51ST_SLBC_AGENDA_BOOK.pdf",
           "text": "Agenda"
         },
@@ -395,8 +400,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "a8113630e6de2f027a934313991a44c3617e873af07b01418663b0f2c89baf03",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "b0f460a0de08497f4d76238122ced41cf45db3b7401aaa786989f556d242ed11",
       "docLinks": [
         {
           "url": "http://slbcchhattisgarh.com/download/central-sponsers/English_SVANidhi.pdf",
@@ -491,6 +496,14 @@
           "text": "103rd SLBC Booklet"
         },
         {
+          "url": "https://slbcchhattisgarh.com/download/meetings/104/104-data-table.zip",
+          "text": "104th (Sep 2026) SLBC Data Table"
+        },
+        {
+          "url": "https://slbcchhattisgarh.com/download/meetings/104/104th-slbc-booklet.zip",
+          "text": "104th SLBC Booklet"
+        },
+        {
           "url": "https://slbcchhattisgarh.com/download/meetings/98/98-data-table.zip",
           "text": "98th (Mar 2025) SLBC Data Table"
         },
@@ -551,7 +564,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccess": "2026-08-31T10:33:47+00:00",
       "contentHash": "d03ebe75c68479f470b1d216a29023c2afe50dd8db5c6eedc00c307fb179a087",
       "docLinks": [
@@ -568,6 +581,7 @@
           "text": "Important contacts"
         }
       ],
+      "lastError": "urllib: <urlopen error [Errno -2] Name or service not known> / curl: curl exit 6: curl: (6) Could not resolve host: slbcdelhi.pnb.bank.in",
       "lowSignal": false
     },
     "https://slbcgoa.com": {
@@ -577,8 +591,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "4ff4cf9f56e3f862b834ab14b2a21404e2d55124e538c498778349517460d54c",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "3ca627eaa9d8544dcd154bf5de489a55eaa3467d3d052b1337b13159d935e7bf",
       "docLinks": [
         {
           "url": "https://slbcgoa.com/Meeting/126th SLBC Minutes.pdf",
@@ -694,8 +708,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "63cdf7805671915c87f43de06541a84fb1a489cce12046bd7df2c5ab65327ccf",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "967acd814fced0ec672c7e9833bbfdbb5735f0b79a8fbe44ca94270cdca049c5",
       "docLinks": [
         {
           "url": "https://slbcgujarat.in/wp-content/uploads/2018/08/FAME-Booklet-English.pdf",
@@ -738,14 +752,6 @@
           "text": "2. Compendium of Scheme & Guidelines for MSME Sector"
         },
         {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2024/06/MSME-Branch-list-March-2024.xlsx",
-          "text": "Specialised MSME Branches"
-        },
-        {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2024/12/2025-Holiday-Notification-English.pdf",
-          "text": "Holiday List Gujarat- 2025"
-        },
-        {
           "url": "https://slbcgujarat.in/wp-content/uploads/2025/03/Bank-Branch-details-as-on-12.03.2025.xlsx",
           "text": "Banking outlets-Branches-details"
         },
@@ -756,10 +762,6 @@
         {
           "url": "https://slbcgujarat.in/wp-content/uploads/2025/05/Banking-at-a-Glance-185-SLBC-March-2025.pdf",
           "text": "Banking at a glance- Gujarat"
-        },
-        {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2025/07/Annx.-T-ACP-Target.xlsx",
-          "text": "ACP-Targets"
         },
         {
           "url": "https://slbcgujarat.in/wp-content/uploads/2025/08/Govt-Schemes-Pocket-Book.pdf",
@@ -774,36 +776,48 @@
           "text": "1. List of Unbanked Rural Centres (not having banking outlets of Public Sector Banks, Private Banks, RRBs and DCCBs) -Gujarat"
         },
         {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2026/02/Annexure-II-SACP-Districtwise.xlsx",
-          "text": "ACP-Achievements"
-        },
-        {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2026/02/Annexure-III-CD-Ratio-Districtwise_Revised.xlsx",
-          "text": "CD Ratio"
-        },
-        {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2026/02/Annexure-IV-Banking-Network-Summary-Website.xlsx",
-          "text": "Banking Network Summary"
-        },
-        {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2026/02/Annexure-V-SHG.xlsx",
-          "text": "SHG bank linkage"
-        },
-        {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2026/02/Annexure-VI-FLC-details-December-2025.xlsx",
-          "text": "FLCs"
-        },
-        {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2026/02/Annexure-VII-RSETI-Contact-Address-detail.xlsx",
-          "text": "RSETIs"
-        },
-        {
           "url": "https://slbcgujarat.in/wp-content/uploads/2026/03/National-Strategy-for-Financial-Inclusion-NSFI-2025-30-Gujarati-Translation.pdf",
           "text": "4. National Strategy for Financial Inclusion (NSFI) 2025-30 - Gujarati Translation"
         },
         {
           "url": "https://slbcgujarat.in/wp-content/uploads/2026/06/Allocation-of-34-Districts-of-Gujarat-State-and-03-Districts-of-UT-of-DNH-and-DD-w.e.f-11.05.26.pdf",
           "text": "Lead District Officer-RBI"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/09/bank_holidays_2026.pdf",
+          "text": "Holiday List Gujarat 2026"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/ACP-Achievement.xlsx",
+          "text": "ACP-Achievements"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/ACP-Target.xlsx",
+          "text": "ACP-Targets"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/Branch-Details.xlsx",
+          "text": "Banking Network Summary"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/CD-Ratio-Districtwise_Revised.xlsx",
+          "text": "CD Ratio"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/FL-Counsellor-Details-for-191-SLBC-Sept-2026.xlsx",
+          "text": "FLCs"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/Gujarat-RSETI.xlsx",
+          "text": "RSETIs"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/Master-data-MSME-Branch-list_1.xlsx",
+          "text": "Specialised MSME Branches"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/SHG.xlsx",
+          "text": "SHG bank linkage"
         }
       ],
       "lowSignal": false
@@ -814,7 +828,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 12,
+      "consecutiveFailures": 13,
       "lastSuccess": "2026-06-09T19:25:54+00:00",
       "contentHash": "7c523bc5e349d0a295e4902b3eba49bb6f921b18c7baf5f3ebf2d13779bf1e4b",
       "docLinks": [
@@ -835,7 +849,7 @@
           "text": "Agenda Annexures 176th Meeting to be held on May 18, 2026"
         }
       ],
-      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20002 milliseconds",
+      "lastError": "urllib: <urlopen error [Errno -2] Name or service not known> / curl: curl exit 6: curl: (6) Could not resolve host: slbcharyana.pnb.bank.in",
       "lowSignal": false
     },
     "https://slbchp.com": {
@@ -845,8 +859,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "839e6bfa0d6aa00c8e50ad42cbac1296a9141d1703a1ae1b17cff68ddbb7db1b",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "ed9de58ed9897b4b89e6b0a820904858f2f3e6bbdf98d7947453658fcbc10f33",
       "docLinks": [
         {
           "url": "https://slbchp.com/Files/2019/BC Model.pdf",
@@ -929,6 +943,10 @@
           "text": "List Of Holidays"
         },
         {
+          "url": "https://slbchp.com/Files/June/CQR-ANNEXURES- JUN 26.zip",
+          "text": "CQR - June -2026"
+        },
+        {
           "url": "https://slbchp.com/Files/Lead Bank Scheme/ACP Achievement.xlsx",
           "text": "ACP Achievements"
         },
@@ -941,7 +959,7 @@
           "text": "ACP Target 2027-27"
         },
         {
-          "url": "https://slbchp.com/Files/Lead Bank Scheme/LBS MIS.pdf",
+          "url": "https://slbchp.com/Files/Lead Bank Scheme/Circular on Lead Bank Scheme-19.6.26.pdf",
           "text": "Lead Bank Scheme(RBI)"
         },
         {
@@ -955,10 +973,6 @@
         {
           "url": "https://slbchp.com/Files/Lead Bank Scheme/SCALE OF FINANCE 2025-26.pdf",
           "text": "Scale Of Finance For FY 2025-26"
-        },
-        {
-          "url": "https://slbchp.com/Files/March/CQR-ANNEXURES51To74_Mar-2026.zip",
-          "text": "CQR - March -2026"
         },
         {
           "url": "https://slbchp.com/Files/March/HP_CD Ratio_Mar 26.pdf",
@@ -1021,12 +1035,12 @@
           "text": "Calender of Meetings"
         },
         {
-          "url": "https://slbchp.com/Files/SLBC-HP_MSME Clusters Data_Jun 2026.xls",
-          "text": "MSME CLUSTER DATA -JUN 26"
-        },
-        {
           "url": "https://slbchp.com/Files/SLBC-HP_MSME Clusters Data_Mar 2026.xls",
           "text": "MSME CLUSTER DATA -MAR 26"
+        },
+        {
+          "url": "https://slbchp.com/Files/SLBC-HP_MSME Clusters Data_Sep 2026.xls",
+          "text": "MSME CLUSTER DATA -SEP 26"
         },
         {
           "url": "https://slbchp.com/Files/Scale/Notification of Scale of Finance for FY 2024-25.pdf",
@@ -1086,8 +1100,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "5167fdced63b582ba3159189da74c45a44eb088f455572192306402789aa7d4e",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "8371d51bb76e552543bac99058d512cfa3d7dd127dec2494e3084bc051266091",
       "docLinks": [
         {
           "url": "https://www.jkslbc.com/pdf/CGSP/31122025/1. SURYA GHAR.xlsx",
@@ -1230,6 +1244,10 @@
           "text": "ACHIEVEMENTS VIZ-A-VIZ TARGETS-Consolidated"
         },
         {
+          "url": "https://www.jkslbc.com/pdf/SCHEMES_BRIEF.pdf",
+          "text": "BRIEF OF SCHEMES"
+        },
+        {
           "url": "https://www.jkslbc.com/pdf/SGSP/31122025/1. HADP.xlsx",
           "text": "Holistic Agriculture Development Program (HADP)"
         },
@@ -1295,8 +1313,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "83d5041e74f4d44e5376aeaab5fcd66230be95c67b29c54a2d88617868dac71d",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "50036e56c48f9b998a5f96b039568b152898468957fc3c85c8be6cc16198aa6b",
       "docLinks": [
         {
           "url": "https://slbckarnataka.com/UserFiles/APY_Citizens_Choice.pdf",
@@ -1309,6 +1327,10 @@
         {
           "url": "https://slbckarnataka.com/UserFiles/Credit extended to MSME clusters Karnataka.pdf",
           "text": "Credit extended to MSME clusters in Karnataka"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/GO Dt 27 08 2026 reg declaration of 101 drought taluks in the State.pdf",
+          "text": "August 2026- drought"
         },
         {
           "url": "https://slbckarnataka.com/UserFiles/Progress report of MSE CDP scheme in Karnataka.pdf",
@@ -1339,6 +1361,10 @@
           "text": "Crop Seasonality"
         },
         {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/23 taluks Kharif 2026 Notification (1).pdf",
+          "text": "1. Notification -23 taluks"
+        },
+        {
           "url": "https://slbckarnataka.com/UserFiles/slbc/ACP Agriculture Subsector Target 2026-27.xlsx",
           "text": "Agriculture Sub Sector Target FY 2026-27"
         },
@@ -1347,7 +1373,7 @@
           "text": "2021-22"
         },
         {
-          "url": "https://slbckarnataka.com/UserFiles/slbc/ACP Target VS. Achievement March 2026.xlsx",
+          "url": "https://slbckarnataka.com/UserFiles/slbc/ACP Target VS. Achievement June 2026.xlsx",
           "text": "ACP Achievements"
         },
         {
@@ -1419,12 +1445,28 @@
           "text": "Branch network summary June 2025"
         },
         {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/Branch network summary June 2026.xlsx",
+          "text": "Branch network summary Jun 2026"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/Branch network summary Mar 2026.xlsx",
+          "text": "Branch network summary Mar 2026"
+        },
+        {
           "url": "https://slbckarnataka.com/UserFiles/slbc/Branch network summary Sep 2025.xlsx",
           "text": "Branch network summary Sep 2025"
         },
         {
-          "url": "https://slbckarnataka.com/UserFiles/slbc/CDRatio_Mar26.xlsx",
+          "url": "https://slbckarnataka.com/UserFiles/slbc/CDRatio_June26.xlsx",
           "text": "CD-Ratio"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/GO Dated 22-09-2026-declaring 53 taluks of 17 dists as Drought taluks (1).pdf",
+          "text": "2. Notification-2"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/GO Dt 27 08 2026 reg declaration of 101 drought taluks in the State (1).pdf",
+          "text": "GO Dt 27 08 2026 reg declaration of 101 drought taluks in the State"
         },
         {
           "url": "https://slbckarnataka.com/UserFiles/slbc/GOK notification1 195 talukas.pdf",
@@ -1441,6 +1483,14 @@
         {
           "url": "https://slbckarnataka.com/UserFiles/slbc/Kharif.zip",
           "text": "PMFBY"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/List of Blocks or Taluks Identified in 5 Drought Notifications issued by GoK.xlsx",
+          "text": "List of Blocks/Taluks identified for Drought by GoK-Kharif 2026"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/Minutes of 177th Special SLBC Meeting held on 10.09.2026.pdf",
+          "text": "Minutes of 177th Special SLBC Meeting dated 10.09.2026"
         },
         {
           "url": "https://slbckarnataka.com/UserFiles/slbc/NSFI document 2025-30- English.pdf",
@@ -1467,8 +1517,20 @@
           "text": "PMFME"
         },
         {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/RD 586 TNR 2026 (Part-1) Declaration of additional 40 Drought Taluks GO Dated 07-10-2026 (1).pdf",
+          "text": "3. Notification-3"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/RD 586 TNR 2026.pdf",
+          "text": "Notification 1"
+        },
+        {
           "url": "https://slbckarnataka.com/UserFiles/slbc/RWBCIS 2025-26.zip",
           "text": "RWBCIS 2025-26"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/Rabi and Summer 2026-27 notification.zip",
+          "text": "Rabi and Summer 2026-27"
         },
         {
           "url": "https://slbckarnataka.com/UserFiles/slbc/StateGovtschemedetails.pdf",
@@ -1519,6 +1581,14 @@
           "text": "SOF-2026-2027"
         },
         {
+          "url": "https://slbckarnataka.com/UserFiles/urc/Tier-4 and Tier-5 URC locations.pdf",
+          "text": "List of Tier-4 & Tier-5 Unbanked Rural Centers (URCs)"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/urc/Tier-6 URC locations.pdf",
+          "text": "List of Unbanked Rural Centers Tier-6 (URCs)"
+        },
+        {
           "url": "https://slbckarnataka.com/attachments/PM JANMAN.pdf",
           "text": "PM-JANMAN"
         },
@@ -1540,79 +1610,10 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "e8238d94c9c4c1da59fd37610e503326fda6d8220093f5de2356904eef29f303",
-      "docLinks": [
-        {
-          "url": "https://slbckerala.com/excel/FLCsDATA_MAR_2026.xlsx",
-          "text": "FLCs"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/BeAware_Booklet_on_Modus_Operandi_of_Financial_Fraudsters_Malayalam.pdf",
-          "text": "BeAware Booklet on Modus Operandi of Financial Fraudsters Malayalam"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/Brochure_on_Integrated_Ombudsman_Scheme.pdf",
-          "text": "Brochure on Integrated Ombudsman Scheme"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/CMs_Helping_Hand_Loan_Scheme_CMHLS_for_SHGs.pdf",
-          "text": "'CM's Helping Hand Loan Scheme(CMHLS) for SHGs"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/Cyberfraud_SOP.pdf",
-          "text": "Cyber Fraud - SOP"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/Govt_Notification_on_PMFBY_2020-21-22.pdf",
-          "text": "Govt Notification on PMFBY 2020-21-22"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/IndustrialClusters_Kerala.pdf",
-          "text": "Industrial Clusters in Kerala"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/KCC_Application.pdf",
-          "text": "Get KCC Application here"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/Notificatiion_on_PMFBY_2020-21-22.pdf",
-          "text": "Notificatiion on PMFBY 2020-21-22"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/Notification_on_RWBCIS_2020-21-22.pdf",
-          "text": "Notificatiion on RWBCIS 2020-21-22"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/SOP_Bank_Functioning_COVID.pdf",
-          "text": "SOP Bank Functioning COVID"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/SoF_Kerala_2024_25.pdf",
-          "text": "Scale of finance 2024-25"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/SoF_Kerala_2025_26.pdf",
-          "text": "Scale of finance 2025-26"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/UnitCostforInvestmentActivities2021_22.pdf",
-          "text": "Unit Cost for Investment Activities 2021-22"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/Unit_Cost_2024_25_Final.pdf",
-          "text": "Unit Cost for Investment Activities 2024-25"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/Unit_Cost_for_investment_activities_2020-21.pdf",
-          "text": "Unit Cost for investment activities 2020-21"
-        },
-        {
-          "url": "https://slbckerala.com/pdf/Unit_cost_for_Investment_Activities_2022-2023.pdf",
-          "text": "Unit cost for Investment Activities 2022- 23"
-        }
-      ],
-      "lowSignal": false
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "5e4b6cc757552a27b4e2f0e2711aa8f311a1bf5cbd794bd570e13b44e8187b82",
+      "docLinks": [],
+      "lowSignal": true
     },
     "https://utlbcladakh.com": {
       "states": [
@@ -1621,8 +1622,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "8f74eb618a8ffad61984330b001ab573483478f60758458324136b0c986e6256",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "63b47a5dbcd1932f32003559a8534dd7cac5cd14c5d211b3e9299a2493263012",
       "docLinks": [
         {
           "url": "https://utlbcladakh.com/document/13 List of Tier 6 URCs Villages of UT Ladakh - as on 20.03.2024.xlsx",
@@ -1709,11 +1710,11 @@
           "text": "PM Formalisation of Micro Food Processing Enterprises (PMFME) Scheme"
         },
         {
-          "url": "https://utlbcladakh.com/document/RSETI_l.xlsx",
+          "url": "https://utlbcladakh.com/document/RSETI_l.2g0fdhua92.xlsx",
           "text": "RSETIs"
         },
         {
-          "url": "https://utlbcladakh.com/document/SLBC Objectives.pdf",
+          "url": "https://utlbcladakh.com/document/SLBC Objectives.zdgz0pk0q5.pdf",
           "text": "UTLBC Objectives"
         },
         {
@@ -1758,8 +1759,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "7cac10fc2aef6c6cc3c3007263374fc96587b06ec5658e07fad919f32a963f74",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "e4935e145d52bfd96ac117822bbea4d08aa1eef2e40e2c5c4a07e1f4a14075d0",
       "docLinks": [
         {
           "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/0ec5bd25-752c-4bbf-bb46-5be5d60d0696-ACP 2026-27.pdf",
@@ -1782,6 +1783,14 @@
           "text": "View"
         },
         {
+          "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/199-SLBC-committee-approved-minutes.pdf",
+          "text": "View"
+        },
+        {
+          "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/199th-SLBC-agenda-final-1.pdf",
+          "text": "View"
+        },
+        {
           "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/1fa3ed7d-85d6-4a9f-af23-0d37c253f87f-Approved%20Minutes%20173174%20SLBC%20meeting.pdf",
           "text": "View"
         },
@@ -1798,8 +1807,8 @@
           "text": "View"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/6957a79a-791f-4224-84c4-25a14fc302aa-198th SLBC Agenda Final.pdf",
-          "text": "Agenda 198th SLBC meeting"
+          "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/65bebd9a-ca90-49af-9631-563b08d5b95b-199th SLBC agenda final.pdf",
+          "text": "Agenda for 199th SLBC meeting"
         },
         {
           "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/Agenda-194.pdf",
@@ -1831,6 +1840,10 @@
         },
         {
           "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/Slbc-data-dec25-final-2026-03-26.xlsx",
+          "text": "View"
+        },
+        {
+          "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/Slbc-data-final-June-26.xlsx",
           "text": "View"
         },
         {
@@ -1938,7 +1951,7 @@
           "text": "View"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/ACPachievement-2026-0-03-08.pdf",
+          "url": "https://www.slbcmadhyapradesh.in/docs/Acp-Achievement-17-11-2026.pdf",
           "text": "ACP Achievements"
         },
         {
@@ -1998,19 +2011,15 @@
           "text": "View"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/Banking-Network-summary-2026-08-03.pdf",
-          "text": "Banking Network-Summary"
-        },
-        {
-          "url": "https://www.slbcmadhyapradesh.in/docs/Banking-Outlet-Bank-wise-District-wise-2026-08-03.pdf",
+          "url": "https://www.slbcmadhyapradesh.in/docs/Bank-wise-District-wise-Banking-Outlet-17-11-2026.pdf",
           "text": "Banking outlets-Bank Wise"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/Banking-Outlet-district-wise-Bank-wise-2026-08-03.pdf",
-          "text": "Banking outlets-District Wise"
+          "url": "https://www.slbcmadhyapradesh.in/docs/Banking-network-summary-17-11-2026.pdf",
+          "text": "Banking Network-Summary"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/CD-Ratio-Bank-wise-and-District-wise-2026-08-03.pdf",
+          "url": "https://www.slbcmadhyapradesh.in/docs/CD-Ratio-17-11-2026.pdf",
           "text": "CD Ratio"
         },
         {
@@ -2046,12 +2055,12 @@
           "text": "View"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/Economy.pdf",
-          "text": "Economy"
+          "url": "https://www.slbcmadhyapradesh.in/docs/District-wise-bank-wise-banking-outlet-17-11-2026.pdf",
+          "text": "Banking outlets-District Wise"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/FBG2012-13.pdf",
-          "text": "Hindi-English Banking Glossary"
+          "url": "https://www.slbcmadhyapradesh.in/docs/Economy.pdf",
+          "text": "Economy"
         },
         {
           "url": "https://www.slbcmadhyapradesh.in/docs/Final_Minutes_SLBC_176_177meeting.pdf",
@@ -2062,10 +2071,6 @@
           "text": "View"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/Help_Document.pdf",
-          "text": "Help Document"
-        },
-        {
           "url": "https://www.slbcmadhyapradesh.in/docs/Industry.pdf",
           "text": "Industries"
         },
@@ -2074,11 +2079,11 @@
           "text": "Infrastructure"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/Key-Banking-Parameter.pdf",
+          "url": "https://www.slbcmadhyapradesh.in/docs/Key-Banking-Parameter-17-11-2026.pdf",
           "text": "Banking"
         },
         {
-          "url": "https://www.slbcmadhyapradesh.in/docs/MPMSMEDevelopmentPolicy_12022017.pdf",
+          "url": "https://www.slbcmadhyapradesh.in/docs/MP-MSMED-Policy-2025.pdf",
           "text": "MP MSME Development Policy"
         },
         {
@@ -2577,9 +2582,13 @@
         "apex .in domain unreachable from runners — watching the .bank.in alias"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "3fe2d8cf961c5d6733f028025bfeeb8d4957bfdf9e5f5ef63e45b9fb89d37acb",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "722a1be9b3f7638a97508cf2fae2bc7d494c93a651fdf8621a06f61053231cce",
       "docLinks": [
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/0119e953-bc1c-447e-9ab0-10f5295539f3.pdf",
+          "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 30.09.2026 and 31.08.2026"
+        },
         {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/042bb82b-69d5-4ba7-84b7-50884fe38fe3.pdf",
           "text": "LC/BG Confirmation"
@@ -2599,6 +2608,10 @@
         {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/19607218-065b-4306-b649-b80d93bec1c6.pdf",
           "text": "Compromise/OTS Scheme for NPA in MSME Sector"
+        },
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/1c88d535-6478-437e-8809-e27c819f1dbe.pdf",
+          "text": "Important Communication for NRI Customers"
         },
         {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/1d78040a-4d92-44ad-9e60-d615b57903a9.pdf",
@@ -2625,8 +2638,16 @@
           "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 25.07.2026 and 17.06.2026"
         },
         {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/446e5fc4-55e0-4d24-8e18-1772be227bea.pdf",
+          "text": "Awareness material regarding the National Lok Adalat scheduled to be held on 12/09/2026"
+        },
+        {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/4bf754d2-6a72-4aaa-85b7-d2f6584e500e.pdf",
           "text": "Notification for Enhancing Security of Debit Card Transactions"
+        },
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/53d9648f-54d9-41a5-be9c-b4a5299f0c61.pdf",
+          "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 30.10.2026 and 07.10.2026"
         },
         {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/5774ae10-852f-4df3-9fff-c11cbc6a58b5.pdf",
@@ -2665,6 +2686,10 @@
           "text": "Press Release - Financial Results of the Bank for the Quarter ended 31.12.2025"
         },
         {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/86306961-88a3-4499-8b14-dd8cd700ed4a.pdf",
+          "text": "FX Services"
+        },
+        {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/96d23457-31a0-48db-87a7-d38896a9a20c.pdf",
           "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) 31.01.2026 & 08.12.2025"
         },
@@ -2701,10 +2726,6 @@
           "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR)"
         },
         {
-          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/afb97606-9d02-4e14-beb9-65bf08f71a7a.pdf",
-          "text": "Assets in possession under SARFAESI Action"
-        },
-        {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/b4fb310c-9dd7-4740-babf-3faff837d773.pdf",
           "text": "Digital Balance Confirmation Portal (DBCP)"
         },
@@ -2725,6 +2746,14 @@
           "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) 30.04.2026 & 27.02.2026"
         },
         {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/c28a4dc3-373b-473e-85b7-76cd9223f372.pdf",
+          "text": "No need to issue cheques by investors while subscribing to IPO. Just write the bank account number and sign in the application form to authorise your bank to make payment in case of allotment. No worries for refund as the money remains in investor's account"
+        },
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/c3ee8de7-fcd3-41bb-87f7-11fd3e3cf732.pdf",
+          "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 18.11.2026 and 07.10.2026"
+        },
+        {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/c4d684d2-592b-4da7-aa3d-e959a6eb9e07.pdf",
           "text": "Press Release - Financial Results of the Bank for the Quarter and Year ended 31.03.2026"
         },
@@ -2733,8 +2762,20 @@
           "text": "Independent External monitors (IEMs)"
         },
         {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/caa88fe8-89c0-4b04-b033-3a4b3dab839e.pdf",
+          "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 31.08.2026 and 31.08.2026"
+        },
+        {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/ccda8ac0-2369-431c-bb85-3c0e18d1c45c.pdf",
           "text": "Fraudulent Activities in the name of Pradhan Mantri Jan Dan Yojna (PMJDY)"
+        },
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/ccfb0d2f-ccce-42a5-8680-165ef60f1879.pdf",
+          "text": "Press Release - Financial Results of the Bank for the Quarter / Half Year ended 30.09.2026"
+        },
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/d332757a-cd66-4113-bb73-09ab4b31ec51.pdf",
+          "text": "KYC is one time exercise while dealing in securities markets - once KYC is done through a SEBI registered intermediary (broker, DP, Mutual Fund etc.), you need not undergo the same process again when you approach another intermediary."
         },
         {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/d87767c4-29e8-4d50-bab1-6ca782f5e2b1.pdf",
@@ -2749,6 +2790,10 @@
           "text": "To safeguard the rights of locker holder, IBA has provided the revised Model Safe Deposit Locker Agreement. You are requested to contact your Bank of Maharashtra branch for execution of New locker agreement or supplementary agreement for your locker before 31.12.2023"
         },
         {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/e033840d-b718-4a0d-92a8-7882bbbecee4.pdf",
+          "text": "Assets in possession under SARFAESI Action"
+        },
+        {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/e06244f8-4e99-4e88-9d61-bfc531faebcb.pdf",
           "text": "FAQ on Commercial Loan"
         },
@@ -2759,6 +2804,18 @@
         {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/ea026a24-9fe4-45e1-856e-de6f3ab25ae4.pdf",
           "text": "MSME Disclosure on msme Accounts"
+        },
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/f2dccabc-156a-40a7-9551-2be6ef00dd1e.pdf",
+          "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 30.09.2026 and 07.10.2026"
+        },
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/f2e761ce-8930-4616-8a14-1ff6cefca21a.pdf",
+          "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 18.11.2026 and 04.12.2026"
+        },
+        {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/f69e0159-10d5-437b-990b-90099bea26dc.pdf",
+          "text": "Important Customer Notice – UEBT Helpline"
         },
         {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/fdd159e0-941d-49c6-a408-e4ce90dc2ca0.pdf",
@@ -2777,7 +2834,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 12,
+      "consecutiveFailures": 13,
       "lastSuccess": "2026-06-09T19:25:54+00:00",
       "contentHash": "2ecd043e1d8fb1e04a06b64730c35da648466b89f06bb89d943054840e8ef389",
       "docLinks": [
@@ -2842,7 +2899,7 @@
           "text": "Unclaimed Financil Assets"
         }
       ],
-      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20001 milliseconds",
+      "lastError": "urllib: <urlopen error [Errno -2] Name or service not known> / curl: curl exit 6: curl: (6) Could not resolve host: slbcpunjab.pnb.bank.in",
       "lowSignal": false
     },
     "https://slbcrajasthan.in": {
@@ -2852,8 +2909,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "c9e0d3f4e9311010c673e9bee284437c5a4c14df6da1faae18d0990be974f993",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "f9af1639e6124b92128ddd086257ce31465fad0eddcc4bb89d55c428e82a3cab",
       "docLinks": [
         {
           "url": "https://slbcrajasthan.in/SLBC Rajasthan GSS Booklet (1).pdf",
@@ -2888,7 +2945,7 @@
           "text": "Fisheries 2025-26"
         },
         {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/Highlight of PMMY.docx",
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Highlight of PMMY.xlsx",
           "text": "Highlights of the PMMY Scheme"
         },
         {
@@ -2928,7 +2985,7 @@
           "text": "Unbanked Rural Centers (URC)"
         },
         {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/Website updation on 31.03.2026.docx",
+          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/Website updation on 30.06.2026.docx",
           "text": "Key Banking Parameters"
         },
         {
@@ -2965,8 +3022,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "f3de1e3431471dc991277954d3e24a1f73ee01b2da88020d206f71d33cda25c6",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "a64a99da4da653e1c1f07ca98ef857c116c91764c78c7bfdf33c1f5bddb0732a",
       "docLinks": [
         {
           "url": "https://slbctn.com/Uploads/ACP TARGET FY 2026-27 BW DW.xlsx",
@@ -2985,19 +3042,15 @@
           "text": "Banking Outlets-Branches-Details"
         },
         {
-          "url": "https://slbctn.com/Uploads/Financial_Inclusion/EXTENSION TIME FRAME-Hydrlogical Drought-05.03.2025(10).pdf",
+          "url": "https://slbctn.com/Uploads/Financial_Inclusion/EXTENSION TIME FRAME-Hydrlogical Drought-05.03.2025 (10).pdf",
           "text": "Hydrological Drought"
-        },
-        {
-          "url": "https://slbctn.com/Uploads/Financial_Inclusion/FINAL_TIER 5 DATANew.xlsx",
-          "text": "Unbanked Tier 5 Centres"
         },
         {
           "url": "https://slbctn.com/Uploads/Financial_Inclusion/List of 13 centres -NO Fixed BC-NO BRANCH-Tier-3-4.xlsx",
           "text": "Unbanked Tier 3 & 4 Centres"
         },
         {
-          "url": "https://slbctn.com/Uploads/Financial_Inclusion/TIER-6.xlsx",
+          "url": "https://slbctn.com/Uploads/Financial_Inclusion/Tier 6 allotted to banks.xlsx",
           "text": "Unbanked Tier 6 Centres"
         },
         {
@@ -3056,15 +3109,15 @@
         "watching CQR reports page (the per-quarter annexure feed)"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "59aab8e0c9ab19abdd223081d16e101e2aaa11474e93ec94baa6fb1f38ef5233",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "6481422f7c5b36d8d00c805f5732571aa1e4708f7776220e2f7b1aeed6dbd7a5",
       "docLinks": [
         {
           "url": "https://telanganaslbc.com/wp-content/2025-26.pdf",
           "text": "Annual Credit Plan For The Year 2025-26"
         },
         {
-          "url": "https://telanganaslbc.com/wp-content/Contact Details of LDMs.xlsx",
+          "url": "https://telanganaslbc.com/wp-content/LDM Contact Details as on 27.08.2026.xlsx",
           "text": "LDM Details"
         },
         {
@@ -3344,10 +3397,6 @@
           "text": "30.06.2025"
         },
         {
-          "url": "https://telanganaslbc.com/wp-content/uploads/2026/1 BANKWISE MSME ADVANCES AS ON 30.06.2026.xlsx",
-          "text": "MSME"
-        },
-        {
           "url": "https://telanganaslbc.com/wp-content/uploads/2026/14 CQR Annexures Dec2025.pdf",
           "text": "Dec 2025"
         },
@@ -3402,6 +3451,22 @@
         {
           "url": "https://telanganaslbc.com/wp-content/uploads/2026/Rehabilitation Nursing DEC 2025.pdf",
           "text": "REHABILITATION OF SICK UNITS"
+        },
+        {
+          "url": "https://telanganaslbc.com/wp-content/uploads/2026/Sept/1 BANKWISE MSME ADVANCES AS ON 30.09.2026.xlsx",
+          "text": "MSME"
+        },
+        {
+          "url": "https://telanganaslbc.com/wp-content/uploads/2026/Sept/14 CQR Annexures September 2026.pdf",
+          "text": "Sept 2026"
+        },
+        {
+          "url": "https://telanganaslbc.com/wp-content/uploads/2026/Sept/19 PMMY AS ON 30.09.2026.xlsx",
+          "text": "30.09.2026"
+        },
+        {
+          "url": "https://telanganaslbc.com/wp-content/uploads/2026/Sept/20 BANWISE SSS AS ON 30.09.2026.xlsx",
+          "text": "30.09.2026"
         },
         {
           "url": "https://telanganaslbc.com/wp-content/uploads/22 MSME Cluster Progress Data as on 30.06.2025.xlsx",
@@ -3614,7 +3679,7 @@
       "notes": [
         "self-signed certificate — verification disabled"
       ],
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccess": "2026-08-31T10:33:47+00:00",
       "contentHash": "7a2c3590f742fa7d543a5b6623974f9c6dea950acd37b1905810925e2e823742",
       "docLinks": [
@@ -4075,7 +4140,22 @@
           "text": "View"
         }
       ],
+      "lastError": "urllib: <urlopen error [Errno -2] Name or service not known> / curl: curl exit 6: curl: (6) Could not resolve host: slbctripura.pnb.bank.in",
       "lowSignal": false
+    },
+    "http://slbcup.com": {
+      "states": [
+        "uttar-pradesh"
+      ],
+      "skip": false,
+      "notes": [
+        "HTTPS handshake broken — watching plain-HTTP homepage"
+      ],
+      "consecutiveFailures": 0,
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "c3b3c260bb3bda5000502d2461474d12440c7c8ede9b4b660276d538c9d1c7f3",
+      "docLinks": [],
+      "lowSignal": true
     },
     "https://slbcuttarakhand.com": {
       "states": [
@@ -4084,8 +4164,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "2772d90a614a4e213f2b4296f88634a42d415ca3a674874facf303f589a5b30f",
+      "lastSuccess": "2026-12-05T04:49:24+00:00",
+      "contentHash": "4343e0786895bb70adbc4e20a317ecb7f66d11d844353cb95bd9623a2fbe2fe4",
       "docLinks": [
         {
           "url": "http://www.slbcuttarakhand.com/documents/82 ACTION POINTS JUNE 2022-25.08.2022.pdf",
@@ -4094,6 +4174,10 @@
         {
           "url": "https://slbcuttarakhand.com/documents/2149_SSA_SLBC_SITE_New.xls",
           "text": "ROADMAP FOR PROVIDING BANKING SERVICES IN ALL THE VILLAGES BELOW 2000 ( 2149 SSA)"
+        },
+        {
+          "url": "https://slbcuttarakhand.com/documents/437 CMR With 97th SLBC Meeting Approved Minutes.pdf",
+          "text": "97th SLBC Minutes"
         },
         {
           "url": "https://slbcuttarakhand.com/documents/62 UNCOVERED VILLAGES STATUS.xlsx",
@@ -4206,65 +4290,6 @@
       "lastSuccess": null,
       "contentHash": null,
       "docLinks": []
-    },
-    "http://slbcup.com": {
-      "states": [
-        "uttar-pradesh"
-      ],
-      "skip": false,
-      "notes": [
-        "HTTPS handshake broken — watching plain-HTTP homepage"
-      ],
-      "consecutiveFailures": 0,
-      "lastSuccess": "2026-08-31T10:33:47+00:00",
-      "contentHash": "ab554692884038cc9766f1c1a0bc0ab0db0ecf4725eef7e9dfd85490b14e667d",
-      "docLinks": [
-        {
-          "url": "http://slbcup.com/File/Annex II Dec 23 Lead Banks.xls",
-          "text": "लीड बैंक - वित्तीय साक्षरता केन्द्रों की सूचना"
-        },
-        {
-          "url": "http://slbcup.com/File/Annex II Dec 23 RRBs.xls",
-          "text": "आरआरबी बैंक - वित्तीय साक्षरता केन्द्रों की सूचना"
-        },
-        {
-          "url": "http://slbcup.com/File/March/Circular on Lead Bank Scheme 19.06.2026.pdf",
-          "text": "लीड बैंक योजना (LBS)"
-        },
-        {
-          "url": "http://slbcup.com/File/NSFI 2025-30 document.pdf",
-          "text": "NSFI Document 2025-30"
-        },
-        {
-          "url": "http://slbcup.com/font/BANK WISE TRANSACTIONS AT BC POINTS.XLSX",
-          "text": "B.C केंद्रों का वित्तीय संव्यवहार का विवरण"
-        },
-        {
-          "url": "http://slbcup.com/font/FINAL_URBAN_WARD_ALLOCATIONS.xlsx",
-          "text": "शहरी क्षेत्रों हेतु वार्ड का बैंकवार/ जनपदवार आवंटन"
-        },
-        {
-          "url": "http://slbcup.com/font/RSETI_December2022.xlsx",
-          "text": "जनपदवार आरसेटी की सूचना"
-        },
-        {
-          "url": "http://slbcup.com/font/Reallocation of Urban Wards.xlsx",
-          "text": "वित्त मंत्रालय, वित्तीय सेवायें विभाग, भारत सरकार द्वारा जारी निर्देशों के क्रम में शहरी एवं अर्धशहरी क्षेत्रों के वार्ड का निजी बैंको के मध्य पुर्नआवंटन"
-        },
-        {
-          "url": "http://slbcup.com/font/SLBC Formats March 2021.xls",
-          "text": "प्रारूप एसएलबीसी-बैंकों"
-        },
-        {
-          "url": "http://slbcup.com/font/SSA.xls",
-          "text": "सब सर्विस एरिया का बैंकवार/ जनपदवार आवंटन"
-        },
-        {
-          "url": "http://slbcup.com/font/Schedule of Camps UP.xlsx",
-          "text": "जनसुरक्षा अभियान के लिए ग्राम पंचायत - बैंकवार शिविर विवरण - 01.07.2025 से 30.09.2025"
-        }
-      ],
-      "lowSignal": false
     }
   }
 }
