@@ -8,7 +8,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "db"))
 
-from build_district_pages import GeographyRegistry
+from build_district_pages import (
+    GeographyRegistry,
+    STATE_NAME_TO_SLUG,
+    carry_forward_redirects,
+    lost_routes,
+)
 from init_schema import SCHEMA
 
 
@@ -113,6 +118,86 @@ class SlbcSchemaIntegrityTests(unittest.TestCase):
             self.db.execute("UPDATE slbc_data SET state_lgd_code=22")
 
 
+
+class PublishedRouteStabilityTests(unittest.TestCase):
+    def setUp(self):
+        self.canonical = [{"state": "assam", "districtSlug": "kamrup-metro", "lgdCode": 618}]
+        self.previous = {
+            "districts": [
+                {"state": "assam", "districtSlug": "kamrup-metro", "lgdCode": 618},
+                {"state": "assam", "districtSlug": "gone", "lgdCode": 999},
+            ],
+            "redirects": [
+                {"state": "assam", "districtSlug": "kamrup-m", "lgdCode": 618,
+                 "to": "/district/assam/kamrup-metro/"},
+                {"state": "assam", "districtSlug": "orphan", "lgdCode": 998,
+                 "to": "/district/assam/elsewhere/"},
+            ],
+        }
+
+    def test_redirect_no_longer_in_the_sources_is_carried_forward(self):
+        merged = carry_forward_redirects(self.previous, self.canonical, [])
+        self.assertEqual(merged, [{
+            "state": "assam",
+            "districtSlug": "kamrup-m",
+            "to": "/district/assam/kamrup-metro/",
+            "lgdCode": 618,
+        }])
+
+    def test_carry_forward_does_not_duplicate_or_shadow_live_routes(self):
+        live = [{"state": "assam", "districtSlug": "kamrup-m", "lgdCode": 618,
+                 "to": "/district/assam/kamrup-metro/"}]
+        self.assertEqual(carry_forward_redirects(self.previous, self.canonical, live), live)
+        previous = {"redirects": [
+            {"state": "assam", "districtSlug": "kamrup-metro", "lgdCode": 618},
+        ]}
+        self.assertEqual(carry_forward_redirects(previous, self.canonical, []), [])
+
+    def test_routes_with_no_surviving_target_are_reported_as_lost(self):
+        merged = carry_forward_redirects(self.previous, self.canonical, [])
+        self.assertEqual(
+            lost_routes(self.previous, self.canonical, merged),
+            [("assam", "gone"), ("assam", "orphan")],
+        )
+
+    def test_first_build_has_nothing_to_lose(self):
+        self.assertEqual(lost_routes({}, self.canonical, []), [])
+
+
+class ReviewedAliasTests(unittest.TestCase):
+    def test_source_spellings_resolve_to_their_reviewed_lgd_district(self):
+        registry = GeographyRegistry.from_files()
+        cases = [
+            ("andhra-pradesh", "Ysr Kadapa", 504),
+            ("assam", "Kamrup Metropolitan", 618),
+            ("bihar", "Purnea", 214),
+            ("jharkhand", "Hazaribag", 332),
+            ("karnataka", "Bengaluru South", 631),
+            ("telangana", "Jayashankar Bhupalpally", 687),
+            ("uttar-pradesh", "Lakhimpur Kheri", 159),
+            ("west-bengal", "South Twenty Four Parganas", 304),
+        ]
+        for state, label, lgd in cases:
+            district, reason = registry.resolve(state, label)
+            self.assertIsNone(reason, (state, label))
+            self.assertEqual(district["lgdCode"], lgd, (state, label))
+            self.assertEqual(district["state"], state, (state, label))
+
+    def test_capital_complex_is_not_folded_into_papum_pare(self):
+        # PhonePe reports Itanagar Capital Complex and Papum Pare as two rows.
+        district, reason = GeographyRegistry.from_files().resolve(
+            "arunachal-pradesh", "Itanagar Capital Complex"
+        )
+        self.assertIsNone(district)
+        self.assertEqual(reason, "unmatched_district")
+
+    def test_merged_union_territory_name_maps_to_its_state_slug(self):
+        self.assertEqual(
+            STATE_NAME_TO_SLUG["dadra and nagar haveli and daman and diu"],
+            "dadra-nagar-haveli",
+        )
+
+
 class GeneratedDistrictIndexTests(unittest.TestCase):
     def test_index_has_one_canonical_route_per_lgd(self):
         payload = json.loads((REPO_ROOT / "public/districts/index.json").read_text())
@@ -151,6 +236,15 @@ class GeneratedDistrictIndexTests(unittest.TestCase):
             )
             self.assertTrue(json_path.exists(), json_path)
             self.assertEqual(district["dataFiles"], [district["districtSlug"]])
+
+    def test_no_payload_outlives_its_canonical_route(self):
+        payload = json.loads((REPO_ROOT / "public/districts/index.json").read_text())
+        canonical = {(row["state"], row["districtSlug"]) for row in payload["districts"]}
+        on_disk = {
+            (path.parent.name, path.stem)
+            for path in (REPO_ROOT / "public/districts").glob("*/*.json")
+        }
+        self.assertEqual(on_disk - canonical, set())
 
 
 if __name__ == "__main__":
