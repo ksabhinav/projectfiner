@@ -1135,6 +1135,8 @@ def build_complete_json(all_tables):
         "source": "SLBC Bihar",
         "state": "Bihar",
         "description": "Complete district-wise banking & financial inclusion data",
+        # As printed. convert_crore_to_lakh.py turns this into Rs. Lakh (x100)
+        # and must run after every extraction, before canonical_map_fields.py.
         "amount_unit": "Rs. Crore",
         "quarters": {}
     }
