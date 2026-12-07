@@ -1,14 +1,25 @@
 #!/usr/bin/env python3
 """
-Bihar 95th SLBC Agenda Reference Book Extractor
+Bihar 95th SLBC Agenda: district-wise annexure extractor (Sep 2025).
 
-Extracts district-wise tables from the 273-page reference book PDF for Sep-2025
-(quarter ending 30.09.2025). Produces bihar_95th_reference_2025-09.json with
-{period, tables: {cat: {fields, districts: {District: {field: value}}}}} shape
-matching the existing Bihar extractor's naming convention.
+Reads slbc-data/bihar/95th_agenda.pdf and writes
+bihar_95th_reference_2025-09.json:
+{period, tables: {name: {category, subcategory, page, fields,
+                         districts: {District: {field: value}}}}}
 
-The PDF text has duplicated/echoed glyphs from rotated render-order, so cell
-text is post-processed to dedupe.
+SOURCE FILE MATTERS. This was first run on "95th SLBC Agenda Reference
+Book.pdf", whose pages carry two overlapping text layers, so every glyph came
+through twice and cells had to be "de-echoed". That de-echoing corrupted the
+data (889.15 read as 54889.15; real values like 66 halved to 6) and dropped
+districts. 95th_agenda.pdf is the same 273 pages with one clean text layer, so
+ECHOED_SOURCE is False and cells are taken exactly as printed. 55 of the 67
+tables are also extracted by extract_bihar_v2.py and agree with it cell for
+cell (tests/test_bihar_reference.py).
+
+Amounts are written as printed (Rs. Crore). Afterwards run:
+    convert_crore_to_lakh.py   (x100, and re-merges these tables into the
+                                timeseries via merge_95th_reference.py)
+    canonical_map_fields.py
 """
 
 import pdfplumber
@@ -52,6 +63,7 @@ DISTRICT_ALIASES.update({
     "KAIMUR(BHABUA)": "Kaimur (Bhabua)", "KAIMUR": "Kaimur (Bhabua)",
     "KAIMUR (BHABHUA)": "Kaimur (Bhabua)", "KAIMUR(BHABHUA)": "Kaimur (Bhabua)",
     "KAIMUR (BHABUA )": "Kaimur (Bhabua)",
+    "KAIMUR (BHABHUA": "Kaimur (Bhabua)", "KAIMUR BHABUA": "Kaimur (Bhabua)",
     "PASCHIM CHAMPARAN": "Pashchim Champaran", "WEST CHAMPARAN": "Pashchim Champaran",
     "PASHCHIMI CHAMPARAN": "Pashchim Champaran", "P. CHAMPARAN": "Pashchim Champaran",
     "EAST CHAMPARAN": "Purbi Champaran", "PURBA CHAMPARAN": "Purbi Champaran",
@@ -136,26 +148,8 @@ CATEGORY_RULES = [
          "msme_total_no", "msme_total_amt",
      ]},
     # MSME micro/small/medium disbursement - 4 cols: target, disbursed, amt, pct
-    {"any_in": "MICRO ENTERPRISES", "not_in": "BANK WISE",
-     "category": "msme_outstanding",
-     "subcategory": "msme_micro_disbursement",
-     "fields": ["msme_micro_target_no", "msme_micro_disbursed_no", "msme_micro_disbursed_amt", "msme_micro_pct"]},
-    {"any_in": "SMALL ENTERPRISES", "not_in": "BANK WISE",
-     "category": "msme_outstanding",
-     "subcategory": "msme_small_disbursement",
-     "fields": ["msme_small_target_no", "msme_small_disbursed_no", "msme_small_disbursed_amt", "msme_small_pct"]},
-    {"any_in": "MIDIUM ENTERPRISES", "not_in": "BANK WISE",
-     "category": "msme_outstanding",
-     "subcategory": "msme_medium_disbursement",
-     "fields": ["msme_medium_target_no", "msme_medium_disbursed_no", "msme_medium_disbursed_amt", "msme_medium_pct"]},
-    {"any_in": "MEDIUM ENTERPRISES", "not_in": "BANK WISE",
-     "category": "msme_outstanding",
-     "subcategory": "msme_medium_disbursement",
-     "fields": ["msme_medium_target_no", "msme_medium_disbursed_no", "msme_medium_disbursed_amt", "msme_medium_pct"]},
-    # Other Finance to MSMEs
-    {"any_in": "OTHER FINANCE TO MSME", "not_in": "BANK WISE",
-     "category": "msme_other_finance",
-     "fields": ["msme_other_target_no", "msme_other_disbursed_no", "msme_other_disbursed_amt", "msme_other_pct"]},
+    # Before the per-size rules: on clean text the column headers of these
+    # two pages contain "MICRO ENTERPRISES" and would be claimed by them.
     {"any_in": "MSME OUTSTANDING", "not_in": "BANK WISE",
      "category": "msme_outstanding",
      "fields": [
@@ -174,6 +168,26 @@ CATEGORY_RULES = [
          "msme_npa_other_finance_no", "msme_npa_other_finance_amt",
          "msme_npa_total_no", "msme_npa_total_amt",
      ]},
+    {"any_in": "MICRO ENTERPRISES", "not_in": "BANK WISE",
+     "category": "msme_outstanding",
+     "subcategory": "msme_micro_disbursement",
+     "fields": ["msme_micro_target_amt", "msme_micro_disbursed_no", "msme_micro_disbursed_amt", "msme_micro_pct"]},
+    {"any_in": "SMALL ENTERPRISES", "not_in": "BANK WISE",
+     "category": "msme_outstanding",
+     "subcategory": "msme_small_disbursement",
+     "fields": ["msme_small_target_amt", "msme_small_disbursed_no", "msme_small_disbursed_amt", "msme_small_pct"]},
+    {"any_in": "MIDIUM ENTERPRISES", "not_in": "BANK WISE",
+     "category": "msme_outstanding",
+     "subcategory": "msme_medium_disbursement",
+     "fields": ["msme_medium_target_amt", "msme_medium_disbursed_no", "msme_medium_disbursed_amt", "msme_medium_pct"]},
+    {"any_in": "MEDIUM ENTERPRISES", "not_in": "BANK WISE",
+     "category": "msme_outstanding",
+     "subcategory": "msme_medium_disbursement",
+     "fields": ["msme_medium_target_amt", "msme_medium_disbursed_no", "msme_medium_disbursed_amt", "msme_medium_pct"]},
+    # Other Finance to MSMEs
+    {"any_in": "OTHER FINANCE TO MSME", "not_in": "BANK WISE",
+     "category": "msme_other_finance",
+     "fields": ["msme_other_target_amt", "msme_other_disbursed_no", "msme_other_disbursed_amt", "msme_other_pct"]},
     # Agriculture disbursement & outstanding & NPA
     {"any_in": "AGRICULTURE DISBURSEMENT", "not_in": "BANK WISE",
      "category": "agri_outstanding",
@@ -237,7 +251,7 @@ CATEGORY_RULES = [
          "kcc_os_no", "kcc_os_amt",
          "kcc_npa_no", "kcc_npa_amt",
          "kcc_npa_pct_no", "kcc_npa_pct_amt",
-         "kcc_rupay_issued_no", "kcc_rupay_issued_amt",
+         "kcc_rupay_issued_no", "kcc_rupay_activated_no",
      ]},
     # KCC Animal Husbandry
     {"any_in": "KCC (ANIMAL HUSBANDRY)", "not_in": "BANK WISE",
@@ -396,10 +410,12 @@ CATEGORY_RULES = [
      "category": "rseti"},
     # DCC / BLBC
     {"any_in": "DISTRICT CONSULTATIVE COMMITTEE (DCC)", "not_in": "BANK WISE",
-     "category": "dcc_meetings"},
+     "category": "dcc_meetings",
+     "fields": ["date_of_dcc_held"]},
     {"any_in": "BLOCK LEVEL BANKER'S COMMITTEE (BLBC)", "not_in": "BANK WISE",
      "category": "dcc_meetings",
-     "subcategory": "blbc_meeting"},
+     "subcategory": "blbc_meeting",
+     "fields": ["total_blocks", "blocks_meeting_held", "blocks_meeting_not_held"]},
     # KCC AH / Fisheries Saturation
     {"any_in": "KCC (AH) SATURATION DATA", "not_in": "BANK WISE",
      "category": "fi_kcc",
@@ -424,6 +440,12 @@ CATEGORY_RULES = [
 
 # ─── Helpers ─────────────────────────────────────────────────────────────
 
+# True only for "95th SLBC Agenda Reference Book.pdf", whose pages carry two
+# overlapping text layers so every glyph arrives twice. The 95th agenda PDF
+# (slbc-data/bihar/95th_agenda.pdf) is the same 273 pages with one clean layer
+# and is the source used now.
+ECHOED_SOURCE = False
+
 _NUM_CLEAN_RE = re.compile(r"^[\-+]?\d{1,3}(,\d{3})*(\.\d+)?$|^[\-+]?\d+(\.\d+)?$")
 
 def dedupe_echoed_text(s):
@@ -440,6 +462,10 @@ def dedupe_echoed_text(s):
     s = s.replace("|", " ").strip()
     # normalize whitespace
     s = re.sub(r"\s+", " ", s)
+    if not ECHOED_SOURCE:
+        # Clean text layer: a cell is exactly what it says. The halving below
+        # would turn real values like 66, 1111 or 7272 into 6, 11 and 72.
+        return s
     # collapse exact dup "X X" → "X"
     parts = s.split(" ")
     if len(parts) >= 2 and len(parts) % 2 == 0:
@@ -466,6 +492,10 @@ def parse_number(val):
     if v.startswith("(") and v.endswith(")"):
         v = "-" + v[1:-1]
     if _NUM_CLEAN_RE.match(v):
+        return v
+    if not ECHOED_SOURCE:
+        # Clean text: keep a non-numeric cell as printed ("19-02-2010",
+        # "NOT HELD", "YES") instead of salvaging a digit run out of it.
         return v
     # Echo-mangled cells often contain a clean number as a substring inside
     # interleaved glyph noise. Strategy:
@@ -524,6 +554,10 @@ def normalize_district(name):
     # last-resort: substring search of any canonical UPPER district name
     # inside the echo-mangled text. Longest matches preferred to avoid
     # false hits like KAIMUR matching inside another long name.
+    if not ECHOED_SOURCE:
+        # On clean text a substring hit is a false one: the page title
+        # "...COMMITTEE BIHAR, PATNA" was claiming Patna's row.
+        return None
     comp_no_space = comp
     for k in _UPPER_KNOWN:
         if len(k) < 5:
@@ -782,7 +816,7 @@ def extract_pdf(pdf_path):
 
 def build_output(extracted, period_label="September 2025"):
     out = {
-        "source": "SLBC Bihar 95th Agenda Reference Book",
+        "source": "SLBC Bihar 95th Agenda (95th_agenda.pdf, district-wise annexures)",
         "state": "Bihar",
         "period": period_label,
         "amount_unit": "Rs. Crore",
@@ -807,7 +841,10 @@ def build_output(extracted, period_label="September 2025"):
 
 
 def main():
-    pdf_path = "/Users/abhinav/Downloads/95th SLBC Agenda Reference Book.pdf"
+    # The 95th agenda PDF: same 273 pages as the "Reference Book" file, with a
+    # single clean text layer. Pass another path as argv[1] if it lives elsewhere.
+    pdf_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "95th_agenda.pdf")
     out_path = os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
         "bihar_95th_reference_2025-09.json",

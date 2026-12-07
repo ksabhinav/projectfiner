@@ -43,7 +43,8 @@ class ColumnMapTests(unittest.TestCase):
 
     def test_every_table_has_a_unit_and_listed_columns_exist(self):
         # raises SystemExit on a missing table or an unknown column
-        conv.build_key_classes(self.complete, self.reference, self.columns)
+        conv.build_key_classes(self.complete, self.columns)
+        conv.reference_amount_fields(self.reference, self.columns)
 
     def test_percentages_and_counts_are_never_amounts(self):
         pub = self.columns["published"]
