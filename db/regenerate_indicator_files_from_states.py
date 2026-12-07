@@ -138,7 +138,10 @@ INDICATORS = {
                            'outstanding_at_the_end_of_reporting_quarter_no',
                            'outstanding_at_the_end_of_reporting_quarter_number',
                            'kcc_card_activated_number', 'no_of_applications_sanctioned',
-                           'kcc_new_target_no', 'kcc_outstanding_as_on', 'no_of_kcc_issued',
+                           # (`kcc_new_target_no` was here: Bihar's target for NEW
+                           # cards, not a card count. Bihar now supplies the real
+                           # position via slbc-data/bihar/canonical_map_fields.py.)
+                           'kcc_outstanding_as_on', 'no_of_kcc_issued',
                            'total_kcc_ac', 'kcc_os_no', 'kcc_issued_qtr_ac']},
             {'field': 'outstanding_amt',
              'fallbacks': ['total_outstanding', 'total_o_s_kcc_amt', 'kcc_outstanding',
@@ -195,7 +198,13 @@ INDICATORS = {
             # transaction_count / transaction_amount come from PhonePe (not SLBC) —
             # we never overwrite the existing files for those; see preserve logic below.
             {'field': 'coverage_sb_pct',
-             'fallbacks': ['coverage_pct', 'achievement', 'pct_coverage', 'pct_coverag_e_h',
+             # Odisha 2025 has no "at least one mode" column, only one block
+             # per mode. The bare `pct_coverage` used to be whichever block came
+             # last (AePS, then internet banking), so the series jumped between
+             # modes. Read the debit/RuPay block, the same mode the 2024
+             # quarters and `digital_coverage_sb_a_c` below already use.
+             'fallbacks': ['debit_rupay_cards_coverage_total_no_of_accounts_covered_pct_coverage',
+                           'coverage_pct', 'achievement', 'pct_coverage', 'pct_coverag_e_h',
                            'pct_coverage_9688',
                            'of_such_accounts_out_of_total_operative_savings_accounts']},
             {'field': 'digital_coverage_sb_a_c',
