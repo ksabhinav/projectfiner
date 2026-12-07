@@ -665,6 +665,10 @@ Bihar SLBC data was extracted separately from the NE states:
 
 **Data coverage**: 6 quarters from June 2024 to September 2025, 38 districts. (Older meetings exist as scanned PDFs but are not yet extracted — see Source PDFs above.)
 
+**Map field binding (`slbc-data/bihar/canonical_map_fields.py`)**: run after any Bihar re-extraction and before `db/regenerate_indicator_files_from_states.py`. The regenerator's generic fallback names landed on the wrong Bihar column for KCC (new-card target shown as cards), women's credit (disbursed shown as outstanding), MUDRA, PMEGP (sanction % shown as disbursed) and Stand Up India. The script writes each metric's primary key (`<category>__<field>`) from the one source column that matches the map label; it only adds keys. Stand Up India is bound per quarter (since-inception table) with no default, so a new quarter needs a look at the booklet.
+
+**UNIT CAVEAT (open)**: Bihar's 2024+ booklets print amounts in **Rs. Crore**; they are stored as printed, NOT converted to Lakhs, so Bihar amounts on the map are 100x understated against other states. The Mar 2016 Wayback quarter is in Lakhs.
+
 ## Uttarakhand Data Pipeline
 
 Uttarakhand SLBC data uses a dedicated extractor because its tables have an unusual structure: **each district-wise table contains multiple quarters side-by-side as columns** (e.g. "March 2021 | March 2022 | March 2023 | Dec 2023" all within a single row of Dehradun's values).

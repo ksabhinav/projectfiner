@@ -42,6 +42,13 @@ TS = PUB / "odisha_fi_timeseries.json"
 TS_CSV = PUB / "odisha_fi_timeseries.csv"
 SLIM = PUB / "odisha_fi_slim.json"
 
+# timeseries district name -> name used by the SLBC source / complete.json
+TS_NAME_TO_SOURCE = {
+    "Baleshwar": "Balasore",
+    "Jagatsinghapur": "Jagatsinghpur",
+    "Sonepur": "Subarnapur",
+}
+
 SLIM_CATEGORIES = {"credit_deposit_ratio", "pmjdy", "branch_network", "kcc",
                    "shg", "digital_transactions", "aadhaar_authentication"}
 
@@ -155,8 +162,13 @@ def main():
         if qk is None:
             continue
         tables = complete["quarters"][qk].get("tables", {})
+        seen = set()
         for rec in p["districts"]:
-            d = rec["district"]
+            # The committed timeseries names three districts the LGD way while
+            # the source (and complete.json) uses the SLBC spelling. Matching on
+            # the raw name skipped them, so they kept their collapsed values.
+            d = TS_NAME_TO_SOURCE.get(rec["district"], rec["district"])
+            seen.add(d)
             for cat, tbl in tables.items():
                 if d not in tbl["districts"]:
                     continue
@@ -165,6 +177,18 @@ def main():
                     del rec[k]
                 for fk, fv in tbl["districts"][d].items():
                     rec[f"{cat}__{fk}"] = fv
+        # Districts the source reports but the timeseries never carried
+        # (Angul, Jajpur, Keonjhar): add them, so the map and district pages
+        # stop showing them as having no SLBC data.
+        missing = sorted({d for tbl in tables.values() for d in tbl["districts"]} - seen)
+        for d in missing:
+            rec = {"district": d, "period": p["period"]}
+            for cat, tbl in tables.items():
+                for fk, fv in tbl["districts"].get(d, {}).items():
+                    rec[f"{cat}__{fk}"] = fv
+            p["districts"].append(rec)
+        if missing:
+            p["districts"].sort(key=lambda r: TS_NAME_TO_SOURCE.get(r["district"], r["district"]))
     TS.write_text(json.dumps(ts, indent=2, ensure_ascii=False))
     print(f"wrote {TS.name} ({sum(len(p['districts']) for p in ts['periods'])} records)")
 

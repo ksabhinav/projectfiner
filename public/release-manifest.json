@@ -278,7 +278,7 @@
   "generatedBy": "db/build_release_manifest.py",
   "projectDataLicense": null,
   "qualityTier": "raw-experimental",
-  "releaseId": "finer-58acce409aac",
+  "releaseId": "finer-14e0fba5ee63",
   "releaseStatus": "research-preview",
   "rightsNotice": "Public availability does not establish permission to reuse, modify, or redistribute source-derived data. Consult the named publisher's terms before reuse.",
   "rightsReviewStatus": "not-legally-reviewed",
@@ -954,8 +954,8 @@
           "url": "/slbc-data/bihar/bihar_complete.json"
         },
         {
-          "bytes": 1516241,
-          "columnCount": 2442,
+          "bytes": 1537595,
+          "columnCount": 2458,
           "encoding": "utf-8",
           "format": "CSV",
           "irregularRowCount": 0,
@@ -966,7 +966,7 @@
           "rightsStatus": "not-reviewed",
           "rowCount": 304,
           "schemaVersion": "raw-v1",
-          "sha256": "f489c414514596f2e5b570ba72d4a743282ac959d38c7c71a268dec5dd5221e2",
+          "sha256": "f1d712ab5e0de45b911557c0e65a54e4092f9639f868b3bb1ac3cbd455442263",
           "sourceIds": [
             "slbc-bihar"
           ],
@@ -2064,8 +2064,8 @@
           "url": "/slbc-data/odisha/odisha_complete.json"
         },
         {
-          "bytes": 498347,
-          "columnCount": 987,
+          "bytes": 544620,
+          "columnCount": 933,
           "encoding": "utf-8",
           "format": "CSV",
           "irregularRowCount": 0,
@@ -2074,9 +2074,9 @@
           "path": "slbc-data/odisha/odisha_fi_timeseries.csv",
           "qualityTier": "raw-experimental",
           "rightsStatus": "not-reviewed",
-          "rowCount": 216,
+          "rowCount": 239,
           "schemaVersion": "raw-v1",
-          "sha256": "b9a18989d958a027cd0625628f854a2dc81dbd8d968d20a79720d60767b8f166",
+          "sha256": "765a19be29be68c29dd8493b04f8d9311d17118b63cae80870255c20c3098eba",
           "sourceIds": [
             "slbc-odisha"
           ],
