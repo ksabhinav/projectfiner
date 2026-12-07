@@ -25,13 +25,18 @@ Files rewritten together, in one run:
   public/slbc-data/bihar/quarterly/<q>/<table>.csv
   slbc-data/bihar/bihar_95th_reference_2025-09.json
 
-The run is guarded by `amount_unit` in bihar_complete.json: "Rs. Crore" means
-not yet converted, "Rs. Lakh" means done. A second run is a no-op.
+Guarded by `amount_unit`, separately in bihar_complete.json and in the
+reference JSON: "Rs. Crore" means not yet converted, "Rs. Lakh" means done.
+Whichever is still Crore is converted; a second run is a no-op. Every run also
+re-merges the Sep 2025 annexure tables into the timeseries
+(merge_95th_reference.py), so a re-extracted reference JSON only needs this
+script run once.
 
     python3 slbc-data/bihar/convert_crore_to_lakh.py [--dry-run | --check]
 
 Order after a Bihar re-extraction (the extractors write Rs. Crore):
-    extract_bihar_v2.py -> convert_crore_to_lakh.py -> canonical_map_fields.py
+    extract_bihar_v2.py / extract_bihar_95th_reference.py
+      -> convert_crore_to_lakh.py -> canonical_map_fields.py
 """
 import argparse
 import csv
@@ -44,6 +49,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import canonical_map_fields as canonical   # noqa: E402
+import merge_95th_reference as reference_merge   # noqa: E402
 
 PUB = HERE.parents[1] / "public/slbc-data/bihar"
 COMPLETE = PUB / "bihar_complete.json"
@@ -119,28 +125,16 @@ def amount_fields(entry, table, where):
     return listed
 
 
-def reference_key(table, field):
-    """Timeseries key a reference-book column was merged under."""
-    cat, sub = table["category"], table["subcategory"]
-    return f"{cat}__{field}" if sub == cat else f"{cat}__{sub}_{field}"
-
-
-def build_key_classes(complete, reference, columns):
-    """{period name: {timeseries key: True if Crore amount else False}}."""
+def build_key_classes(complete, columns):
+    """{period name: {timeseries key: True if Crore amount else False}} for the
+    keys that come from published tables. Reference-derived keys are not
+    converted here: they are rebuilt from the reference JSON afterwards."""
     aliases = columns["timeseries_aliases"]
     classes = {}
     for qk, quarter in complete["quarters"].items():
         if qk in ALREADY_LAKH:
             continue
         keys = {}
-        if qk == REFERENCE_QUARTER:
-            for name, table in reference["tables"].items():
-                listed = set(amount_fields(columns["reference_2025-09"].get(name),
-                                           table, f"reference/{name}"))
-                for field in table["fields"]:
-                    keys[reference_key(table, field)] = field in listed
-        # Published tables win over the reference book on a shared key: that is
-        # the value the timeseries carries.
         for cat, table in quarter["tables"].items():
             listed = set(amount_fields(columns["published"].get(qk, {}).get(cat),
                                        table, f"{qk}/{cat}"))
@@ -152,6 +146,13 @@ def build_key_classes(complete, reference, columns):
             keys.setdefault(key, False)
         classes[quarter["period"]] = keys
     return classes
+
+
+def reference_amount_fields(reference, columns):
+    """{table: validated Crore columns} for the Sep 2025 annexure tables."""
+    return {name: amount_fields(columns["reference_2025-09"].get(name), table,
+                                f"reference/{name}")
+            for name, table in reference["tables"].items()}
 
 
 def canonical_source(rec, canonical_key, period):
@@ -170,7 +171,8 @@ def canonical_source(rec, canonical_key, period):
     return None
 
 
-def convert_timeseries(ts, classes, conv):
+def convert_timeseries(ts, classes, conv, rebuilt_later):
+    """`rebuilt_later`: (period, keys) the reference merge replaces wholesale."""
     unknown = {}
     for period in ts["periods"]:
         keys = classes.get(period["period"])
@@ -181,10 +183,15 @@ def convert_timeseries(ts, classes, conv):
             for key in rec:
                 if "__" not in key:
                     continue
+                if (period["period"] == rebuilt_later[0] and key not in keys
+                        and key not in canonical.CANONICAL):
+                    continue
                 if key in keys:
                     is_amount = keys[key]
                 elif key in canonical.CANONICAL:
                     source = canonical_source(rec, key, period["period"])
+                    if source is None and period["period"] == rebuilt_later[0]:
+                        continue        # supplied by a reference table
                     if source is None or source not in keys:
                         unknown[key] = unknown.get(key, 0) + 1
                         continue
@@ -234,20 +241,25 @@ def convert_quarterly_csv(qk, cat, table, fields):
 
 
 def rebuild_wide_csv(ts):
+    """Cells from the timeseries. Existing columns keep their order, columns no
+    record carries any more are dropped, new keys are appended sorted."""
     with open(TS_CSV, newline="") as f:
         rows = list(csv.reader(f))
-    header, body = rows[0], rows[1:]
-    d_col, p_col = header.index("district"), header.index("period")
+    old_header, body = rows[0], rows[1:]
+    d_col, p_col = old_header.index("district"), old_header.index("period")
     records = {(r["district"], r["period"]): r
                for p in ts["periods"] for r in p["districts"]}
+    live = {k for r in records.values() for k in r if "__" in k}
+    header = [k for k in old_header if "__" not in k or k in live]
+    header += sorted(live - set(header))
+    out = [header]
     for row in body:
         rec = records.get((row[d_col], row[p_col]))
         if rec is None:
             raise SystemExit(f"{TS_CSV.name}: no timeseries record for {row[:4]}")
-        for col, key in enumerate(header):
-            if "__" in key:
-                row[col] = rec.get(key, "")
-    return [header] + body
+        fixed = dict(zip(old_header, row))
+        out.append([rec.get(k, "") if "__" in k else fixed[k] for k in header])
+    return out
 
 
 def rebuild_slim(ts, old_slim):
@@ -279,49 +291,60 @@ def main():
 
     complete = json.loads(COMPLETE.read_text())
     reference = json.loads(REFERENCE.read_text())
-    units = (complete.get("amount_unit"), reference.get("amount_unit"))
-    if units == (LAKH, LAKH):
-        print("Bihar is already in Rs. Lakh. Nothing to do.")
-        return
-    if units != (CRORE, CRORE):
-        raise SystemExit(f"inconsistent amount_unit markers: {units}")
-    if args.check:
-        print("Bihar is still in Rs. Crore.")
-        sys.exit(1)
-
     columns = json.loads(COLUMNS.read_text())
     ts = json.loads(TS.read_text())
-    classes = build_key_classes(complete, reference, columns)   # validates the map
+    todo_published = complete.get("amount_unit") == CRORE
+    todo_reference = reference.get("amount_unit") == CRORE
+    for name, unit in (("complete", complete.get("amount_unit")),
+                       ("reference", reference.get("amount_unit"))):
+        if unit not in (CRORE, LAKH):
+            raise SystemExit(f"{name}: unexpected amount_unit {unit!r}")
+    if args.check:
+        stale = reference_merge.merge(
+            ts, complete, reference, columns["timeseries_aliases"]
+        ) if not (todo_published or todo_reference) else (1, 1)
+        if todo_published or todo_reference or any(stale):
+            print("Bihar needs convert_crore_to_lakh.py "
+                  f"(published crore: {todo_published}, reference crore: "
+                  f"{todo_reference}, timeseries out of step: {any(stale)})")
+            sys.exit(1)
+        print("Bihar is in Rs. Lakh and the timeseries is in step.")
+        return
 
-    # timeseries first: its canonical keys are checked against their
-    # still-unconverted sources.
-    ts_conv = Converter()
-    convert_timeseries(ts, classes, ts_conv)
+    classes = build_key_classes(complete, columns)          # validates the map
+    ref_fields = reference_amount_fields(reference, columns)
+    ref_period = complete["quarters"][REFERENCE_QUARTER]["period"]
 
-    conv = Converter()
+    ts_conv, conv, ref_conv = Converter(), Converter(), Converter()
     csv_writes = []
-    for qk, quarter in complete["quarters"].items():
-        if qk in ALREADY_LAKH:
-            continue
-        for cat, table in quarter["tables"].items():
-            fields = columns["published"][qk][cat].get("amount_fields", [])
+    if todo_published:
+        # timeseries first: its canonical keys are checked against their
+        # still-unconverted sources.
+        convert_timeseries(ts, classes, ts_conv, (ref_period,))
+        for qk, quarter in complete["quarters"].items():
+            if qk in ALREADY_LAKH:
+                continue
+            for cat, table in quarter["tables"].items():
+                fields = columns["published"][qk][cat].get("amount_fields", [])
+                for row in table["districts"].values():
+                    conv.convert_row(row, fields)
+                written = convert_quarterly_csv(qk, cat, table, fields)
+                if written:
+                    csv_writes.append(written)
+        complete["amount_unit"] = LAKH
+        complete["amount_unit_note"] = UNIT_NOTE
+    if todo_reference:
+        for name, table in reference["tables"].items():
             for row in table["districts"].values():
-                conv.convert_row(row, fields)
-            written = convert_quarterly_csv(qk, cat, table, fields)
-            if written:
-                csv_writes.append(written)
-    complete["amount_unit"] = LAKH
-    complete["amount_unit_note"] = UNIT_NOTE
+                ref_conv.convert_row(row, ref_fields[name])
+        reference["amount_unit"] = LAKH
+        reference["amount_unit_note"] = UNIT_NOTE
 
-    ref_conv = Converter()
-    for name, table in reference["tables"].items():
-        fields = columns["reference_2025-09"][name].get("amount_fields", [])
-        for row in table["districts"].values():
-            ref_conv.convert_row(row, fields)
-    reference["amount_unit"] = LAKH
-    reference["amount_unit_note"] = UNIT_NOTE
+    # Sep 2025 annexure keys are rebuilt from the (now Lakh) reference tables.
+    removed, merged = reference_merge.merge(ts, complete, reference,
+                                            columns["timeseries_aliases"])
 
-    # the timeseries must still agree with complete.json cell for cell
+    # the timeseries must agree with complete.json cell for cell
     by_period = {q["period"]: q for q in complete["quarters"].values()}
     for period in ts["periods"]:
         if period["period"] not in classes:
@@ -338,8 +361,9 @@ def main():
 
     print(f"complete.json   : {conv.cells:,} cells")
     print(f"timeseries      : {ts_conv.cells:,} cells")
-    print(f"reference book  : {ref_conv.cells:,} cells")
+    print(f"reference tables: {ref_conv.cells:,} cells")
     print(f"quarterly CSVs  : {len(csv_writes)} files")
+    print(f"reference merge : {removed:,} stale keys removed, {merged:,} cells written")
     skipped = {}
     for c in (conv, ts_conv, ref_conv):
         for text, n in c.skipped.items():
@@ -347,12 +371,17 @@ def main():
     if skipped:
         print("non-numeric cells left as printed: "
               + ", ".join(f"{t!r} x{n}" for t, n in sorted(skipped.items())[:20]))
+    if not (todo_published or todo_reference or removed or merged):
+        print("Bihar is already in Rs. Lakh and in step. Nothing to do.")
+        return
     if args.dry_run:
         print("(dry run, no files written)")
         return
 
-    COMPLETE.write_text(json.dumps(complete, indent=2))
-    REFERENCE.write_text(json.dumps(reference, indent=2))
+    if todo_published:
+        COMPLETE.write_text(json.dumps(complete, indent=2))
+    if todo_reference:
+        REFERENCE.write_text(json.dumps(reference, indent=2))
     TS.write_text(json.dumps(ts, indent=2))
     wide = rebuild_wide_csv(ts)
     with open(TS_CSV, "w", newline="") as f:
@@ -362,7 +391,9 @@ def main():
     for path, rows in csv_writes:
         with open(path, "w", newline="") as f:
             csv.writer(f).writerows(rows)
-    print("wrote complete, reference, timeseries (json+csv), slim, quarterly CSVs")
+    print("wrote timeseries (json+csv), slim"
+          + (", complete, quarterly CSVs" if todo_published else "")
+          + (", reference" if todo_reference else ""))
 
 
 if __name__ == "__main__":
