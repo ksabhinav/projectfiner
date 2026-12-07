@@ -278,7 +278,7 @@
   "generatedBy": "db/build_release_manifest.py",
   "projectDataLicense": null,
   "qualityTier": "raw-experimental",
-  "releaseId": "finer-14e0fba5ee63",
+  "releaseId": "finer-dd7eb1431b0e",
   "releaseStatus": "research-preview",
   "rightsNotice": "Public availability does not establish permission to reuse, modify, or redistribute source-derived data. Consult the named publisher's terms before reuse.",
   "rightsReviewStatus": "not-legally-reviewed",
@@ -937,7 +937,7 @@
       },
       "distributions": [
         {
-          "bytes": 7338861,
+          "bytes": 7286163,
           "encoding": "utf-8",
           "format": "JSON",
           "license": null,
@@ -947,14 +947,14 @@
           "qualityTier": "raw-experimental",
           "rightsStatus": "not-reviewed",
           "schemaVersion": "raw-v1",
-          "sha256": "fbd58360b0d2ba56eb17179ff3297a861d33492f7c51a421900db9852c82f3bd",
+          "sha256": "3bbb7b45c22a51dcb5619d64bd4e02d09f49812908276975df62d7358a2d3297",
           "sourceIds": [
             "slbc-bihar"
           ],
           "url": "/slbc-data/bihar/bihar_complete.json"
         },
         {
-          "bytes": 1537595,
+          "bytes": 1478234,
           "columnCount": 2458,
           "encoding": "utf-8",
           "format": "CSV",
@@ -966,7 +966,7 @@
           "rightsStatus": "not-reviewed",
           "rowCount": 304,
           "schemaVersion": "raw-v1",
-          "sha256": "f1d712ab5e0de45b911557c0e65a54e4092f9639f868b3bb1ac3cbd455442263",
+          "sha256": "05ef35bf2113ff07a51abce4ac3bc48c65ab6c9a08a505944455ec4201e39863",
           "sourceIds": [
             "slbc-bihar"
           ],

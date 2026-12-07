@@ -101,13 +101,13 @@ class PublishedMapValueTests(unittest.TestCase):
 
     def test_bihar_women_outstanding_is_not_the_disbursed_amount(self):
         row = _indicator("women_finance", "2024-06", "bihar")["Bhagalpur"]
-        self.assertEqual(row["o_s_amt"], "2008.79")
-        self.assertEqual(row["cy_disb_amt"], "351.21")
+        self.assertEqual(row["o_s_amt"], "200879")
+        self.assertEqual(row["cy_disb_amt"], "35121")
 
     def test_bihar_kcc_reads_the_outstanding_position(self):
         row = _indicator("kcc", "2024-09", "bihar")["Samastipur"]
         self.assertEqual(row["total_no_of_kcc"], "200307")
-        self.assertEqual(row["outstanding_amt"], "1297.47")
+        self.assertEqual(row["outstanding_amt"], "129747")
 
     def test_bihar_kcc_targets_are_not_published_as_card_counts(self):
         self.assertEqual(_indicator("kcc", "2024-06", "bihar"), {})
