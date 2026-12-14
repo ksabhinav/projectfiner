@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:45:56+00:00",
+  "generatedAt": "2026-12-14T20:33:21+00:00",
   "portals": {
     "https://web.archive.org/web/2025*/slbcap.nic.in": {
       "states": [
@@ -30,7 +30,7 @@
       "notes": [
         "form-driven portal (quarter/year POST) — homepage hash is the only static signal"
       ],
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastSuccess": "2026-08-31T10:33:47+00:00",
       "contentHash": "c7bf48dd7c6f33dcc3bfed8ac3e21953021f409177e952d83513fd5d9a5ce07e",
       "docLinks": [
@@ -39,7 +39,7 @@
           "text": "About Us"
         }
       ],
-      "lastError": "urllib: <urlopen error [Errno 111] Connection refused> / curl: curl exit 7: curl: (7) Failed to connect to onlineslbcne.nic.in port 443 after 581 ms: Could not connect to server",
+      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20001 milliseconds",
       "lowSignal": false
     },
     "https://www.slbcbihar.com/SlBCHeldMeeting.aspx": {
@@ -51,7 +51,7 @@
         "broken SSL chain — verification disabled"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
       "contentHash": "c88928b475da2bf74400fe91865e54e1bdfb2c763075679f4ed97b0106975cc0",
       "docLinks": [
         {
@@ -400,7 +400,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
       "contentHash": "b0f460a0de08497f4d76238122ced41cf45db3b7401aaa786989f556d242ed11",
       "docLinks": [
         {
@@ -564,7 +564,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastSuccess": "2026-08-31T10:33:47+00:00",
       "contentHash": "d03ebe75c68479f470b1d216a29023c2afe50dd8db5c6eedc00c307fb179a087",
       "docLinks": [
@@ -581,7 +581,7 @@
           "text": "Important contacts"
         }
       ],
-      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20002 milliseconds",
+      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20001 milliseconds",
       "lowSignal": false
     },
     "https://slbcgoa.com": {
@@ -590,7 +590,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccess": "2026-12-07T14:45:56+00:00",
       "contentHash": "020c1c6224d0066b472b8539030c571064b9211b0dd5a71ec209e3587a175ecb",
       "docLinks": [
@@ -707,6 +707,7 @@
           "text": "NSFI 2025-30 (Konkani)"
         }
       ],
+      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 60: curl: (60) SSL: certificate subject name 'Plesk' does not match target hostname 'slbcgoa.com'\nMore details here: https:/",
       "lowSignal": false
     },
     "https://slbcgujarat.in": {
@@ -716,8 +717,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
-      "contentHash": "3355990026e89087f7901bc328623043d96d2c86b90a744ce813158817e2e231",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
+      "contentHash": "d2adaa026866162c21e28eecb7aec2062556a7d63b53c5ec7408c5f078991086",
       "docLinks": [
         {
           "url": "https://slbcgujarat.in/wp-content/uploads/2018/08/FAME-Booklet-English.pdf",
@@ -788,10 +789,6 @@
           "text": "4. National Strategy for Financial Inclusion (NSFI) 2025-30 - Gujarati Translation"
         },
         {
-          "url": "https://slbcgujarat.in/wp-content/uploads/2026/06/Allocation-of-34-Districts-of-Gujarat-State-and-03-Districts-of-UT-of-DNH-and-DD-w.e.f-11.05.26.pdf",
-          "text": "Lead District Officer-RBI"
-        },
-        {
           "url": "https://slbcgujarat.in/wp-content/uploads/2026/09/bank_holidays_2026.pdf",
           "text": "Holiday List Gujarat 2026"
         },
@@ -826,6 +823,10 @@
         {
           "url": "https://slbcgujarat.in/wp-content/uploads/2026/11/SHG.xlsx",
           "text": "SHG bank linkage"
+        },
+        {
+          "url": "https://slbcgujarat.in/wp-content/uploads/2026/12/Allocation-of-Districts-amongst-RBI-LDOs-w.e.f.-07.12.2026.pdf",
+          "text": "Lead District Officer-RBI"
         }
       ],
       "lowSignal": false
@@ -836,7 +837,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "lastSuccess": "2026-06-09T19:25:54+00:00",
       "contentHash": "7c523bc5e349d0a295e4902b3eba49bb6f921b18c7baf5f3ebf2d13779bf1e4b",
       "docLinks": [
@@ -857,7 +858,7 @@
           "text": "Agenda Annexures 176th Meeting to be held on May 18, 2026"
         }
       ],
-      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20001 milliseconds",
+      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20002 milliseconds",
       "lowSignal": false
     },
     "https://slbchp.com": {
@@ -867,7 +868,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
       "contentHash": "ed9de58ed9897b4b89e6b0a820904858f2f3e6bbdf98d7947453658fcbc10f33",
       "docLinks": [
         {
@@ -1108,7 +1109,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
       "contentHash": "8371d51bb76e552543bac99058d512cfa3d7dd127dec2494e3084bc051266091",
       "docLinks": [
         {
@@ -1321,8 +1322,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
-      "contentHash": "526d973d9e295b067b6d5cc3bba467fedfb6ff89a305b866fa05aba9e65f8d2e",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
+      "contentHash": "9bab47dfeb03c0956dd7bffac6fd4185b2aed83666d5d30ed3a3fefdf1517dfd",
       "docLinks": [
         {
           "url": "https://slbckarnataka.com/UserFiles/APY_Citizens_Choice.pdf",
@@ -1618,8 +1619,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
-      "contentHash": "db560ea399c6e19a6c01e4b18a1a398d6f6bea73a06e9cf6e54f34b87f7c0778",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
+      "contentHash": "a7e5253b7abef4a10763d9af8dfd51a4603d8d363f66119ad68c08105703c34c",
       "docLinks": [],
       "lowSignal": true
     },
@@ -1630,7 +1631,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
       "contentHash": "63b47a5dbcd1932f32003559a8534dd7cac5cd14c5d211b3e9299a2493263012",
       "docLinks": [
         {
@@ -1767,8 +1768,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
-      "contentHash": "5c2a70a481c2f4156924111bcd3d35ef4f9d812bb2a62c39191730fa47d0e8f8",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
+      "contentHash": "acaf9e4b340abf89d33142910aa7d0fda76602d1b27d13953c12c0a99c292c6c",
       "docLinks": [
         {
           "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/0ec5bd25-752c-4bbf-bb46-5be5d60d0696-ACP 2026-27.pdf",
@@ -2590,8 +2591,8 @@
         "apex .in domain unreachable from runners — watching the .bank.in alias"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
-      "contentHash": "872d7cbbe64a3f31fb721cc0a65927aca7cfd703564110610cc0e3a2ef68c70a",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
+      "contentHash": "d8d166cc7335a5dbf05ef6904d2240367add814ddc5000a3c834b7449a3b7ad5",
       "docLinks": [
         {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/0119e953-bc1c-447e-9ab0-10f5295539f3.pdf",
@@ -2814,6 +2815,10 @@
           "text": "MSME Disclosure on msme Accounts"
         },
         {
+          "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/f1bff7b0-fbd5-40bb-939d-6245fe4c2848.pdf",
+          "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 10.12.2026 and 04.12.2026"
+        },
+        {
           "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/f2dccabc-156a-40a7-9551-2be6ef00dd1e.pdf",
           "text": "Marginal Cost of Funds Based Lending Rate (MCLR) and Repo Rate Linked Lending Rate (RLLR) from 30.09.2026 and 07.10.2026"
         },
@@ -2842,7 +2847,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 14,
+      "consecutiveFailures": 15,
       "lastSuccess": "2026-06-09T19:25:54+00:00",
       "contentHash": "2ecd043e1d8fb1e04a06b64730c35da648466b89f06bb89d943054840e8ef389",
       "docLinks": [
@@ -2916,7 +2921,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccess": "2026-12-07T14:45:56+00:00",
       "contentHash": "f9af1639e6124b92128ddd086257ce31465fad0eddcc4bb89d55c428e82a3cab",
       "docLinks": [
@@ -3021,6 +3026,7 @@
           "text": "Web Links"
         }
       ],
+      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 60: curl: (60) SSL: certificate subject name 'Plesk' does not match target hostname 'slbcrajasthan.in'\nMore details here: ht",
       "lowSignal": false
     },
     "https://slbctn.com": {
@@ -3030,8 +3036,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
-      "contentHash": "3d6faeae565215aaea1b4b6af767a207c2f6403c00b17035ad379b95a3dcf2ad",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
+      "contentHash": "dfe5e293797788ea407b76f6547e1e29bb8f7f1bb586654d26dbafe738cb526d",
       "docLinks": [
         {
           "url": "https://slbctn.com/Uploads/ACP TARGET FY 2026-27 BW DW.xlsx",
@@ -3117,7 +3123,7 @@
         "watching CQR reports page (the per-quarter annexure feed)"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
       "contentHash": "6481422f7c5b36d8d00c805f5732571aa1e4708f7776220e2f7b1aeed6dbd7a5",
       "docLinks": [
         {
@@ -3687,7 +3693,7 @@
       "notes": [
         "self-signed certificate — verification disabled"
       ],
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
       "lastSuccess": "2026-08-31T10:33:47+00:00",
       "contentHash": "7a2c3590f742fa7d543a5b6623974f9c6dea950acd37b1905810925e2e823742",
       "docLinks": [
@@ -4148,7 +4154,7 @@
           "text": "View"
         }
       ],
-      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20001 milliseconds",
+      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20002 milliseconds",
       "lowSignal": false
     },
     "http://slbcup.com": {
@@ -4160,8 +4166,8 @@
         "HTTPS handshake broken — watching plain-HTTP homepage"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-07T14:45:56+00:00",
-      "contentHash": "9ecd6197b691b322e14b05d00e09ae239042756c1c042d95a0f3b124cbc91a03",
+      "lastSuccess": "2026-12-14T20:33:21+00:00",
+      "contentHash": "f1126bf716bba0f8784a52912e5528beb4354e6b8e6c6353eb1d84f42d82b358",
       "docLinks": [
         {
           "url": "http://slbcup.com/File/Annex II Dec 23 Lead Banks.xls",
@@ -4216,7 +4222,7 @@
       ],
       "skip": false,
       "notes": [],
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccess": "2026-12-07T14:45:56+00:00",
       "contentHash": "4343e0786895bb70adbc4e20a317ecb7f66d11d844353cb95bd9623a2fbe2fe4",
       "docLinks": [
@@ -4329,6 +4335,7 @@
           "text": "IFSC Code of All Banks in Uttrakhand"
         }
       ],
+      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 60: curl: (60) SSL: certificate subject name 'Parallels Panel' does not match target hostname 'slbcuttarakhand.com'\nMore det",
       "lowSignal": false
     },
     "https://slbcwb.com": {
