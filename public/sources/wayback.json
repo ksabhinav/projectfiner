@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:09:13Z",
+  "generatedAt": "2026-12-15T23:54:58Z",
   "states": {
     "andhra-pradesh": {
       "stateUrl": "https://web.archive.org/web/2025*/slbcap.nic.in",
@@ -149,11 +149,11 @@
         {
           "url": "https://slbcdelhi.pnb.bank.in",
           "host": "slbcdelhi.pnb.bank.in",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 1,
+          "oldestDate": "2026-07-09",
+          "newestDate": "2026-07-09",
           "snapshotCalendar": "https://web.archive.org/web/*/slbcdelhi.pnb.bank.in",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20260709121156/https://slbcdelhi.pnb.bank.in/"
         },
         {
           "url": "https://slbcdelhi.pnb.in",
@@ -164,7 +164,13 @@
           "snapshotCalendar": "https://web.archive.org/web/*/slbcdelhi.pnb.in",
           "newestUrl": null
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "slbcdelhi.pnb.bank.in",
+        "snapshotCount": 1,
+        "snapshotCalendar": "https://web.archive.org/web/*/slbcdelhi.pnb.bank.in",
+        "oldestDate": "2026-07-09"
+      }
     },
     "goa": {
       "stateUrl": "https://slbcgoa.com",
@@ -200,19 +206,13 @@
         {
           "url": "https://slbcgujarat.in",
           "host": "slbcgujarat.in",
-          "snapshotCount": 52,
-          "oldestDate": "2022-01-22",
-          "newestDate": "2026-10-08",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/slbcgujarat.in",
-          "newestUrl": "https://web.archive.org/web/20261008204420/https://slbcgujarat.in/"
+          "newestUrl": null
         }
-      ],
-      "deepestArchive": {
-        "host": "slbcgujarat.in",
-        "snapshotCount": 52,
-        "snapshotCalendar": "https://web.archive.org/web/*/slbcgujarat.in",
-        "oldestDate": "2022-01-22"
-      }
+      ]
     },
     "haryana": {
       "stateUrl": "https://slbcharyana.pnb.bank.in",
@@ -344,19 +344,13 @@
         {
           "url": "https://slbckarnataka.com",
           "host": "slbckarnataka.com",
-          "snapshotCount": 129,
-          "oldestDate": "2011-02-02",
-          "newestDate": "2026-12-03",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/slbckarnataka.com",
-          "newestUrl": "https://web.archive.org/web/20261203084449/https://slbckarnataka.com/"
+          "newestUrl": null
         }
-      ],
-      "deepestArchive": {
-        "host": "slbckarnataka.com",
-        "snapshotCount": 129,
-        "snapshotCalendar": "https://web.archive.org/web/*/slbckarnataka.com",
-        "oldestDate": "2011-02-02"
-      }
+      ]
     },
     "kerala": {
       "stateUrl": "https://slbckerala.com",
@@ -647,13 +641,19 @@
         {
           "url": "https://slbcrajasthan.in",
           "host": "slbcrajasthan.in",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 58,
+          "oldestDate": "2021-05-13",
+          "newestDate": "2026-10-09",
           "snapshotCalendar": "https://web.archive.org/web/*/slbcrajasthan.in",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20261009140355/https://slbcrajasthan.in/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "slbcrajasthan.in",
+        "snapshotCount": 58,
+        "snapshotCalendar": "https://web.archive.org/web/*/slbcrajasthan.in",
+        "oldestDate": "2021-05-13"
+      }
     },
     "sikkim": {
       "stateUrl": "https://onlineslbcne.nic.in",
@@ -716,19 +716,13 @@
         {
           "url": "https://telanganaslbc.com",
           "host": "telanganaslbc.com",
-          "snapshotCount": 86,
-          "oldestDate": "2014-11-18",
-          "newestDate": "2025-12-06",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/telanganaslbc.com",
-          "newestUrl": "https://web.archive.org/web/20251206195243/https://telanganaslbc.com/"
+          "newestUrl": null
         }
-      ],
-      "deepestArchive": {
-        "host": "telanganaslbc.com",
-        "snapshotCount": 86,
-        "snapshotCalendar": "https://web.archive.org/web/*/telanganaslbc.com",
-        "oldestDate": "2014-11-18"
-      }
+      ]
     },
     "tripura": {
       "stateUrl": "https://slbctripura.pnb.bank.in/Back_Paper_Quarterly.asp",
