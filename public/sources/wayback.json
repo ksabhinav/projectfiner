@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:54:58Z",
+  "generatedAt": "2026-12-16T15:02:54Z",
   "states": {
     "andhra-pradesh": {
       "stateUrl": "https://web.archive.org/web/2025*/slbcap.nic.in",
@@ -344,13 +344,19 @@
         {
           "url": "https://slbckarnataka.com",
           "host": "slbckarnataka.com",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 129,
+          "oldestDate": "2011-02-02",
+          "newestDate": "2026-12-03",
           "snapshotCalendar": "https://web.archive.org/web/*/slbckarnataka.com",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20261203084449/https://slbckarnataka.com/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "slbckarnataka.com",
+        "snapshotCount": 129,
+        "snapshotCalendar": "https://web.archive.org/web/*/slbckarnataka.com",
+        "oldestDate": "2011-02-02"
+      }
     },
     "kerala": {
       "stateUrl": "https://slbckerala.com",
@@ -365,13 +371,19 @@
         {
           "url": "https://slbckerala.com",
           "host": "slbckerala.com",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 123,
+          "oldestDate": "2008-06-07",
+          "newestDate": "2023-10-04",
           "snapshotCalendar": "https://web.archive.org/web/*/slbckerala.com",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20231004052645/https://slbckerala.com/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "slbckerala.com",
+        "snapshotCount": 123,
+        "snapshotCalendar": "https://web.archive.org/web/*/slbckerala.com",
+        "oldestDate": "2008-06-07"
+      }
     },
     "ladakh": {
       "stateUrl": "https://utlbcladakh.com",
@@ -407,19 +419,13 @@
         {
           "url": "https://www.slbcmadhyapradesh.in/slbc-meeting.aspx",
           "host": "www.slbcmadhyapradesh.in",
-          "snapshotCount": 72,
-          "oldestDate": "2017-04-22",
-          "newestDate": "2026-08-14",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/www.slbcmadhyapradesh.in",
-          "newestUrl": "https://web.archive.org/web/20260814001453/https://www.slbcmadhyapradesh.in/slbc-meeting.aspx"
+          "newestUrl": null
         }
-      ],
-      "deepestArchive": {
-        "host": "www.slbcmadhyapradesh.in",
-        "snapshotCount": 72,
-        "snapshotCalendar": "https://web.archive.org/web/*/www.slbcmadhyapradesh.in",
-        "oldestDate": "2017-04-22"
-      }
+      ]
     },
     "maharashtra": {
       "stateUrl": "https://bankofmaharashtra.in",
@@ -434,11 +440,11 @@
         {
           "url": "https://bankofmaharashtra.in",
           "host": "bankofmaharashtra.in",
-          "snapshotCount": 852,
-          "oldestDate": "2006-03-01",
-          "newestDate": "2025-11-16",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/bankofmaharashtra.in",
-          "newestUrl": "https://web.archive.org/web/20251116213819/https://bankofmaharashtra.in/"
+          "newestUrl": null
         },
         {
           "url": "https://bankofmaharashtra.bank.in",
@@ -451,10 +457,10 @@
         }
       ],
       "deepestArchive": {
-        "host": "bankofmaharashtra.in",
-        "snapshotCount": 852,
-        "snapshotCalendar": "https://web.archive.org/web/*/bankofmaharashtra.in",
-        "oldestDate": "2006-03-01"
+        "host": "bankofmaharashtra.bank.in",
+        "snapshotCount": 33,
+        "snapshotCalendar": "https://web.archive.org/web/*/bankofmaharashtra.bank.in",
+        "oldestDate": "2025-11-01"
       }
     },
     "manipur": {
@@ -695,13 +701,19 @@
         {
           "url": "https://slbctn.com",
           "host": "slbctn.com",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 139,
+          "oldestDate": "2010-07-11",
+          "newestDate": "2026-01-05",
           "snapshotCalendar": "https://web.archive.org/web/*/slbctn.com",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20260105070120/https://www.slbctn.com/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "slbctn.com",
+        "snapshotCount": 139,
+        "snapshotCalendar": "https://web.archive.org/web/*/slbctn.com",
+        "oldestDate": "2010-07-11"
+      }
     },
     "telangana": {
       "stateUrl": "https://telanganaslbc.com",
