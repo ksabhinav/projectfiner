@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T09:59:39Z",
+  "generatedAt": "2026-12-21T11:18:53Z",
   "states": {
     "andhra-pradesh": {
       "stateUrl": "https://web.archive.org/web/2025*/slbcap.nic.in",
@@ -122,19 +122,13 @@
         {
           "url": "https://slbcchhattisgarh.com",
           "host": "slbcchhattisgarh.com",
-          "snapshotCount": 74,
-          "oldestDate": "2011-02-02",
-          "newestDate": "2026-08-14",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/slbcchhattisgarh.com",
-          "newestUrl": "https://web.archive.org/web/20260814152236/https://slbcchhattisgarh.com/"
+          "newestUrl": null
         }
-      ],
-      "deepestArchive": {
-        "host": "slbcchhattisgarh.com",
-        "snapshotCount": 74,
-        "snapshotCalendar": "https://web.archive.org/web/*/slbcchhattisgarh.com",
-        "oldestDate": "2011-02-02"
-      }
+      ]
     },
     "delhi": {
       "stateUrl": "https://slbcdelhi.pnb.bank.in",
@@ -269,19 +263,13 @@
         {
           "url": "https://slbchp.com",
           "host": "slbchp.com",
-          "snapshotCount": 105,
-          "oldestDate": "2008-11-21",
-          "newestDate": "2026-01-02",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/slbchp.com",
-          "newestUrl": "https://web.archive.org/web/20260102235458/https://slbchp.com/"
+          "newestUrl": null
         }
-      ],
-      "deepestArchive": {
-        "host": "slbchp.com",
-        "snapshotCount": 105,
-        "snapshotCalendar": "https://web.archive.org/web/*/slbchp.com",
-        "oldestDate": "2008-11-21"
-      }
+      ]
     },
     "jammu-kashmir": {
       "stateUrl": "https://www.jkslbc.com",
@@ -296,19 +284,13 @@
         {
           "url": "https://www.jkslbc.com",
           "host": "www.jkslbc.com",
-          "snapshotCount": 182,
-          "oldestDate": "2008-12-24",
-          "newestDate": "2026-08-11",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/www.jkslbc.com",
-          "newestUrl": "https://web.archive.org/web/20260811204240/http://jkslbc.com/"
+          "newestUrl": null
         }
-      ],
-      "deepestArchive": {
-        "host": "www.jkslbc.com",
-        "snapshotCount": 182,
-        "snapshotCalendar": "https://web.archive.org/web/*/www.jkslbc.com",
-        "oldestDate": "2008-12-24"
-      }
+      ]
     },
     "jharkhand": {
       "stateUrl": "https://onlineslbcne.nic.in",
@@ -377,13 +359,19 @@
         {
           "url": "https://slbckerala.com",
           "host": "slbckerala.com",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 123,
+          "oldestDate": "2008-06-07",
+          "newestDate": "2023-10-04",
           "snapshotCalendar": "https://web.archive.org/web/*/slbckerala.com",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20231004052645/https://slbckerala.com/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "slbckerala.com",
+        "snapshotCount": 123,
+        "snapshotCalendar": "https://web.archive.org/web/*/slbckerala.com",
+        "oldestDate": "2008-06-07"
+      }
     },
     "ladakh": {
       "stateUrl": "https://utlbcladakh.com",
@@ -398,13 +386,19 @@
         {
           "url": "https://utlbcladakh.com",
           "host": "utlbcladakh.com",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 22,
+          "oldestDate": "2021-12-29",
+          "newestDate": "2026-01-05",
           "snapshotCalendar": "https://web.archive.org/web/*/utlbcladakh.com",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20260105043527/https://utlbcladakh.com/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "utlbcladakh.com",
+        "snapshotCount": 22,
+        "snapshotCalendar": "https://web.archive.org/web/*/utlbcladakh.com",
+        "oldestDate": "2021-12-29"
+      }
     },
     "madhya-pradesh": {
       "stateUrl": "https://www.slbcmadhyapradesh.in/slbc-meeting.aspx",
@@ -419,54 +413,48 @@
         {
           "url": "https://www.slbcmadhyapradesh.in/slbc-meeting.aspx",
           "host": "www.slbcmadhyapradesh.in",
-          "snapshotCount": 72,
-          "oldestDate": "2017-04-22",
-          "newestDate": "2026-08-14",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/www.slbcmadhyapradesh.in",
-          "newestUrl": "https://web.archive.org/web/20260814001453/https://www.slbcmadhyapradesh.in/slbc-meeting.aspx"
+          "newestUrl": null
         }
-      ],
-      "deepestArchive": {
-        "host": "www.slbcmadhyapradesh.in",
-        "snapshotCount": 72,
-        "snapshotCalendar": "https://web.archive.org/web/*/www.slbcmadhyapradesh.in",
-        "oldestDate": "2017-04-22"
-      }
+      ]
     },
     "maharashtra": {
       "stateUrl": "https://bankofmaharashtra.in",
       "snapshotCalendar": "https://web.archive.org/web/*/bankofmaharashtra.in",
       "latest": {
-        "timestamp": "20251116213819",
-        "date": "2025-11-16",
-        "url": "https://web.archive.org/web/20251116213819/https://bankofmaharashtra.in/",
-        "variantUrl": "https://bankofmaharashtra.in"
+        "timestamp": "20261012044108",
+        "date": "2026-10-12",
+        "url": "https://web.archive.org/web/20261012044108/https://bankofmaharashtra.bank.in/",
+        "variantUrl": "https://bankofmaharashtra.bank.in"
       },
       "variants": [
         {
           "url": "https://bankofmaharashtra.in",
           "host": "bankofmaharashtra.in",
-          "snapshotCount": 853,
-          "oldestDate": "2006-03-01",
-          "newestDate": "2025-11-16",
+          "snapshotCount": 0,
+          "oldestDate": null,
+          "newestDate": null,
           "snapshotCalendar": "https://web.archive.org/web/*/bankofmaharashtra.in",
-          "newestUrl": "https://web.archive.org/web/20251116213819/https://bankofmaharashtra.in/"
+          "newestUrl": null
         },
         {
           "url": "https://bankofmaharashtra.bank.in",
           "host": "bankofmaharashtra.bank.in",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 33,
+          "oldestDate": "2025-11-01",
+          "newestDate": "2026-10-12",
           "snapshotCalendar": "https://web.archive.org/web/*/bankofmaharashtra.bank.in",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20261012044108/https://bankofmaharashtra.bank.in/"
         }
       ],
       "deepestArchive": {
-        "host": "bankofmaharashtra.in",
-        "snapshotCount": 853,
-        "snapshotCalendar": "https://web.archive.org/web/*/bankofmaharashtra.in",
-        "oldestDate": "2006-03-01"
+        "host": "bankofmaharashtra.bank.in",
+        "snapshotCount": 33,
+        "snapshotCalendar": "https://web.archive.org/web/*/bankofmaharashtra.bank.in",
+        "oldestDate": "2025-11-01"
       }
     },
     "manipur": {
@@ -653,13 +641,19 @@
         {
           "url": "https://slbcrajasthan.in",
           "host": "slbcrajasthan.in",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 58,
+          "oldestDate": "2021-05-13",
+          "newestDate": "2026-10-09",
           "snapshotCalendar": "https://web.archive.org/web/*/slbcrajasthan.in",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20261009140355/https://slbcrajasthan.in/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "slbcrajasthan.in",
+        "snapshotCount": 58,
+        "snapshotCalendar": "https://web.archive.org/web/*/slbcrajasthan.in",
+        "oldestDate": "2021-05-13"
+      }
     },
     "sikkim": {
       "stateUrl": "https://onlineslbcne.nic.in",
@@ -701,13 +695,19 @@
         {
           "url": "https://slbctn.com",
           "host": "slbctn.com",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 139,
+          "oldestDate": "2010-07-11",
+          "newestDate": "2026-01-05",
           "snapshotCalendar": "https://web.archive.org/web/*/slbctn.com",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20260105070120/https://www.slbctn.com/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "slbctn.com",
+        "snapshotCount": 139,
+        "snapshotCalendar": "https://web.archive.org/web/*/slbctn.com",
+        "oldestDate": "2010-07-11"
+      }
     },
     "telangana": {
       "stateUrl": "https://telanganaslbc.com",
@@ -722,13 +722,19 @@
         {
           "url": "https://telanganaslbc.com",
           "host": "telanganaslbc.com",
-          "snapshotCount": 0,
-          "oldestDate": null,
-          "newestDate": null,
+          "snapshotCount": 86,
+          "oldestDate": "2014-11-18",
+          "newestDate": "2025-12-06",
           "snapshotCalendar": "https://web.archive.org/web/*/telanganaslbc.com",
-          "newestUrl": null
+          "newestUrl": "https://web.archive.org/web/20251206195243/https://telanganaslbc.com/"
         }
-      ]
+      ],
+      "deepestArchive": {
+        "host": "telanganaslbc.com",
+        "snapshotCount": 86,
+        "snapshotCalendar": "https://web.archive.org/web/*/telanganaslbc.com",
+        "oldestDate": "2014-11-18"
+      }
     },
     "tripura": {
       "stateUrl": "https://slbctripura.pnb.bank.in/Back_Paper_Quarterly.asp",
