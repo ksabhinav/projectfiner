@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:33:12+00:00",
+  "generatedAt": "2026-12-28T12:50:52+00:00",
   "portals": {
     "https://web.archive.org/web/2025*/slbcap.nic.in": {
       "states": [
@@ -30,7 +30,7 @@
       "notes": [
         "form-driven portal (quarter/year POST) — homepage hash is the only static signal"
       ],
-      "consecutiveFailures": 4,
+      "consecutiveFailures": 5,
       "lastSuccess": "2026-08-31T10:33:47+00:00",
       "contentHash": "c7bf48dd7c6f33dcc3bfed8ac3e21953021f409177e952d83513fd5d9a5ce07e",
       "docLinks": [
@@ -39,7 +39,7 @@
           "text": "About Us"
         }
       ],
-      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20002 milliseconds",
+      "lastError": "urllib: <urlopen error timed out> / curl: curl exit 28: curl: (28) Connection timed out after 20001 milliseconds",
       "lowSignal": false
     },
     "https://www.slbcbihar.com/SlBCHeldMeeting.aspx": {
@@ -51,7 +51,7 @@
         "broken SSL chain — verification disabled"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "c88928b475da2bf74400fe91865e54e1bdfb2c763075679f4ed97b0106975cc0",
       "docLinks": [
         {
@@ -400,7 +400,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "b0f460a0de08497f4d76238122ced41cf45db3b7401aaa786989f556d242ed11",
       "docLinks": [
         {
@@ -565,7 +565,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "d134ca025a6c63b2555200885d71cb6e61f8097cdfd7ecf13675b3df0c721797",
       "docLinks": [],
       "lowSignal": true
@@ -577,7 +577,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "020c1c6224d0066b472b8539030c571064b9211b0dd5a71ec209e3587a175ecb",
       "docLinks": [
         {
@@ -702,8 +702,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
-      "contentHash": "f2f9d243881473c9dda1a25ba56e2ba14020f5a59808b21d29fa8126f15ba90d",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
+      "contentHash": "2660712465357cab17b00878e664dabec621759129117dbfe9293aa1a1c54b76",
       "docLinks": [
         {
           "url": "https://slbcgujarat.in/wp-content/uploads/2018/08/FAME-Booklet-English.pdf",
@@ -823,7 +823,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "d134ca025a6c63b2555200885d71cb6e61f8097cdfd7ecf13675b3df0c721797",
       "docLinks": [],
       "lowSignal": true
@@ -835,8 +835,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
-      "contentHash": "a9f707873e8bf8514aa92d4b0e8ecd53cd9032395debfe287644b8e7db6f4822",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
+      "contentHash": "6ceb7c330c70f833393656045d2b69f8eaae5d6f148fce4ef6305a20e5a22111",
       "docLinks": [
         {
           "url": "https://slbchp.com/Files/2019/BC Model.pdf",
@@ -1007,7 +1007,7 @@
           "text": "Rajiv Gandhi Swarozgaar Yojana-2023"
         },
         {
-          "url": "https://slbchp.com/Files/SLBC-HP_ Calender -2026.pdf",
+          "url": "https://slbchp.com/Files/SLBC-HP-CALENDAR -2027- TENTATIVE.pdf",
           "text": "Calender of Meetings"
         },
         {
@@ -1076,7 +1076,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "8371d51bb76e552543bac99058d512cfa3d7dd127dec2494e3084bc051266091",
       "docLinks": [
         {
@@ -1289,8 +1289,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
-      "contentHash": "0aa6574b7141d60758974fc681ffa2edeb682c1a11b49796add8cde6e30dbe60",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
+      "contentHash": "033a2c5879654cd45e7a2547057e5a1b790164500e79f0766f3ce7d0ae18083d",
       "docLinks": [
         {
           "url": "https://slbckarnataka.com/UserFiles/APY_Citizens_Choice.pdf",
@@ -1349,7 +1349,7 @@
           "text": "2021-22"
         },
         {
-          "url": "https://slbckarnataka.com/UserFiles/slbc/ACP Target VS. Achievement June 2026.xlsx",
+          "url": "https://slbckarnataka.com/UserFiles/slbc/ACP Tgt VS. Ach Sep 2026.xlsx",
           "text": "ACP Achievements"
         },
         {
@@ -1433,7 +1433,11 @@
           "text": "Branch network summary Sep 2025"
         },
         {
-          "url": "https://slbckarnataka.com/UserFiles/slbc/CDRatio_June26.xlsx",
+          "url": "https://slbckarnataka.com/UserFiles/slbc/Branch network summary Sep 2026.xlsx",
+          "text": "Branch network summary Sept 2026"
+        },
+        {
+          "url": "https://slbckarnataka.com/UserFiles/slbc/CD Ratio Sep 2026.xlsx",
           "text": "CD-Ratio"
         },
         {
@@ -1586,8 +1590,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
-      "contentHash": "aa2ad8d801c3d77c67b7674fb6647832deffafa1ab7bdded87f225785926c18b",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
+      "contentHash": "25df54b35709044ed3079e2b15d29ed0eaacaf237980dacb14b6f250e9730cb2",
       "docLinks": [],
       "lowSignal": true
     },
@@ -1598,7 +1602,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "63b47a5dbcd1932f32003559a8534dd7cac5cd14c5d211b3e9299a2493263012",
       "docLinks": [
         {
@@ -1735,8 +1739,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
-      "contentHash": "3482c270e2dcd2c30a1ac50fad4dbc8743d86ffe09198e2483b87e9fce56fd46",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
+      "contentHash": "88ac23008a1d0b3fbbfea15d540288be49d68e9b2484fe500ee47bb0e3d13dc3",
       "docLinks": [
         {
           "url": "https://www.slbcmadhyapradesh.in/MIS/upload_doc/0ec5bd25-752c-4bbf-bb46-5be5d60d0696-ACP 2026-27.pdf",
@@ -2557,7 +2561,7 @@
       "notes": [
         "apex .in domain unreachable from runners — watching the .bank.in alias"
       ],
-      "consecutiveFailures": 0,
+      "consecutiveFailures": 1,
       "lastSuccess": "2026-12-21T11:33:12+00:00",
       "contentHash": "9368a6c9dc2af0005eed6d08b7f80104470ba2fef7309ff431ba0e36d7eb4329",
       "docLinks": [
@@ -2806,6 +2810,7 @@
           "text": "Citizen Charter"
         }
       ],
+      "lastError": "urllib: <urlopen error [Errno 101] Network is unreachable> / curl: curl exit 28: curl: (28) Connection timed out after 20002 milliseconds",
       "lowSignal": false
     },
     "https://slbcpunjab.pnb.bank.in": {
@@ -2815,7 +2820,7 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "d134ca025a6c63b2555200885d71cb6e61f8097cdfd7ecf13675b3df0c721797",
       "docLinks": [],
       "lowSignal": true
@@ -2827,8 +2832,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
-      "contentHash": "f9af1639e6124b92128ddd086257ce31465fad0eddcc4bb89d55c428e82a3cab",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
+      "contentHash": "ed046a66ef95d337f7434a6c5f5a8b18912d153d8fadd49d2f4fa35b9de86139",
       "docLinks": [
         {
           "url": "https://slbcrajasthan.in/SLBC Rajasthan GSS Booklet (1).pdf",
@@ -2871,40 +2876,8 @@
           "text": "MSME CLUSTER LIST"
         },
         {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/APY Annexue 30.06.2026.xlsx",
-          "text": "Progress under Atal Pension Yojna"
-        },
-        {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/Annex. II-9 Banking Network Summary June 2026.xlsx",
-          "text": "Summary of Banking Network"
-        },
-        {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/District ACP Summary.xlsx",
-          "text": "ACP Progress Summary"
-        },
-        {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/District CD Ratio.xlsx",
-          "text": "CD Ratio"
-        },
-        {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/KCC Outstanding.xlsx",
-          "text": "Progress under Kisan Credit Cards (KCCS)"
-        },
-        {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/Mudra.xlsx",
-          "text": "Daily Disbursement Progress under PMMY"
-        },
-        {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/PMJDY Annexure 30.06.2026.xlsx",
-          "text": "Pradhan Mantri Jan Dhan Yojana (PMJDY)"
-        },
-        {
           "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/Unbanked Rural Centers 21415.xlsx",
           "text": "Unbanked Rural Centers (URC)"
-        },
-        {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/June2026/Website updation on 30.06.2026.docx",
-          "text": "Key Banking Parameters"
         },
         {
           "url": "https://slbcrajasthan.in/wp-content/uploads/NSFI Policy 2025-30 English.pdf",
@@ -2915,16 +2888,48 @@
           "text": "NSFI 2025-30 Hindi"
         },
         {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/APY Annexue 30.09.2026.xlsx",
+          "text": "Progress under Atal Pension Yojna"
+        },
+        {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/Annex. II-9 Banking Network Summary Sept 2026.xlsx",
+          "text": "Summary of Banking Network"
+        },
+        {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/District ACP Summary.xlsx",
+          "text": "ACP Progress Summary"
+        },
+        {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/District CD Ratio.xlsx",
+          "text": "CD Ratio"
+        },
+        {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/KCC Outstanding.xlsx",
+          "text": "Progress under Kisan Credit Cards (KCCS)"
+        },
+        {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/PMJDY Annexure 30.09.2026.xlsx",
+          "text": "Pradhan Mantri Jan Dhan Yojana (PMJDY)"
+        },
+        {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/PMMY.xlsx",
+          "text": "Daily Disbursement Progress under PMMY"
+        },
+        {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/State Profile.docx",
+          "text": "State Profile"
+        },
+        {
+          "url": "https://slbcrajasthan.in/wp-content/uploads/Sept2026/Website updation on 30.09.2026.docx",
+          "text": "Key Banking Parameters"
+        },
+        {
           "url": "https://slbcrajasthan.in/wp-content/uploads/journey.pdf",
           "text": "Journey Together"
         },
         {
           "url": "https://slbcrajasthan.in/wp-content/uploads/n/Database_on_FLC.xlsx",
           "text": "FLCS"
-        },
-        {
-          "url": "https://slbcrajasthan.in/wp-content/uploads/n/State Profile.docx",
-          "text": "State Profile"
         },
         {
           "url": "https://slbcrajasthan.in/wp-content/uploads/weblinks.pdf",
@@ -2940,8 +2945,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
-      "contentHash": "c550f167716f71f830c9dfc63ba14fa0eb31e22e71158347fdd7eb8e6819c153",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
+      "contentHash": "2b5677a0df156d30d20faf5fbce57023a72b78517cf94aff9f32818aa44b5a34",
       "docLinks": [
         {
           "url": "https://slbctn.com/Uploads/ACP TARGET FY 2026-27 BW DW.xlsx",
@@ -3027,7 +3032,7 @@
         "watching CQR reports page (the per-quarter annexure feed)"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "6481422f7c5b36d8d00c805f5732571aa1e4708f7776220e2f7b1aeed6dbd7a5",
       "docLinks": [
         {
@@ -3598,7 +3603,7 @@
         "self-signed certificate — verification disabled"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "d134ca025a6c63b2555200885d71cb6e61f8097cdfd7ecf13675b3df0c721797",
       "docLinks": [],
       "lowSignal": true
@@ -3612,7 +3617,7 @@
         "HTTPS handshake broken — watching plain-HTTP homepage"
       ],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
       "contentHash": "f1126bf716bba0f8784a52912e5528beb4354e6b8e6c6353eb1d84f42d82b358",
       "docLinks": [
         {
@@ -3669,8 +3674,8 @@
       "skip": false,
       "notes": [],
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-21T11:33:12+00:00",
-      "contentHash": "47643be08d24e211b211a0fbe18acd25a7f7f749be0ff54b629ec9cbb9b3b70f",
+      "lastSuccess": "2026-12-28T12:50:52+00:00",
+      "contentHash": "4ff4c107d6cd1f7be2f1265e27b7a7df3a8014ff15ff972e6ac86de85da3337a",
       "docLinks": [
         {
           "url": "http://www.slbcuttarakhand.com/documents/82 ACTION POINTS JUNE 2022-25.08.2022.pdf",
@@ -3687,10 +3692,6 @@
         {
           "url": "https://slbcuttarakhand.com/documents/62 UNCOVERED VILLAGES STATUS.xlsx",
           "text": "Bankwise Allocation information of Uncovered villages"
-        },
-        {
-          "url": "https://slbcuttarakhand.com/documents/94th_SLBC_BOOKLET.pdf",
-          "text": "94th SLBC Book"
         },
         {
           "url": "https://slbcuttarakhand.com/documents/95th book final.pdf",
@@ -3755,6 +3756,10 @@
         {
           "url": "https://slbcuttarakhand.com/documents/Nodal officer of MUDRA.xls",
           "text": "Nodal officer of MUDRA"
+        },
+        {
+          "url": "https://slbcuttarakhand.com/documents/SLBC 89 FINAL BOOK_March2024.pdf",
+          "text": "89th SLBC BOOKLET"
         },
         {
           "url": "https://slbcuttarakhand.com/documents/SLBC_87_FINAL.pdf",
